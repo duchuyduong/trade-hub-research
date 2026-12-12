@@ -14,7 +14,7 @@
     },
     {
       "path": ".github/workflows/research.yml",
-      "sha256": "dfaa58f94c35cf9bfa0deceba479257e88299f67f37b7cbd3405fd316ff54a55",
+      "sha256": "995fae6ee12af99df4bddc27b44fe1789368bc2d9bced652eadd868f15ca43b6",
       "classification": "ci_or_verification",
       "source_sha256": "bc7fabe8b5e0bb231c2a80abf537c9335a9e291d41637286006ce94975f61ede",
       "origin": "first-party platform revision"
