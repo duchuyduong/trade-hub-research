@@ -82,6 +82,12 @@
       "origin": "reviewed release change from baseline"
     },
     {
+      "path": "docs/execution.md",
+      "classification": "protocol_or_documentation",
+      "origin": "first-party platform revision",
+      "sha256": "e8678fa6f0dfd3457b3e95e079f46e0f807781e3ba68726f79f22a6be728b324"
+    },
+    {
       "path": "docs/historical-equity-amendment.md",
       "sha256": "7fc2556bfc9d30d7c956d2b2d28b1db6918e17df3fc20b5a137cb7349751a899",
       "classification": "protocol_or_documentation",
@@ -177,10 +183,10 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "c69ccc084e014c31ee316950118386d5c58427a236ce998e3fc6fff82e91186c",
+      "sha256": "c45e448358407885b52fb577377cf9c768476528a25117fdaaf442082663f5cf",
       "classification": "metadata_or_configuration",
       "source_sha256": "833169c7b8e03211ad51a72f347acd76d3f5fe6bc3681f53b13b257fc2bf9d95",
-      "origin": "reviewed release change from baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": "release/allowlist.json",
@@ -275,6 +281,12 @@
       "classification": "artificial_tests",
       "source_sha256": "de05e9c2d5f18318bf6edf187ff4941fddfd7c82a7f8616cf8ef801a90a02797",
       "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_execution.py",
+      "classification": "artificial_tests",
+      "origin": "first-party platform revision",
+      "sha256": "bbae2342da46d25473766b12a20de24215e1b3afed352b133d61a854aa2b73cb"
     },
     {
       "path": "tests_research/test_factor_model.py",
@@ -546,6 +558,30 @@
       "classification": "source",
       "source_sha256": "559de0abbc302c749a9f3c615685cbcfe1fe697515ff2852af5cd31fee3a2bc3",
       "origin": "reviewed release change from baseline"
+    },
+    {
+      "path": "trade_hub/trading/__init__.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "5329b24c7a9f0b25a91d968cf952b3d2b856b79e574a88b33772c105a265ee5c"
+    },
+    {
+      "path": "trade_hub/trading/contracts.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "ea29f002384de4b77655862690ea60597c00e7f984b6b0019400a8c068d36d13"
+    },
+    {
+      "path": "trade_hub/trading/engine.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "2f2453e1ee4c1b7fddf40fabd21e201a1c852c40b04e6a0568f8c62898421fdd"
+    },
+    {
+      "path": "trade_hub/trading/risk.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "cce0fc90172ef34001719b87c6e2fa9b1d6d163005d434ffb1d9400ce9f0a4f5"
     }
   ]
 }
