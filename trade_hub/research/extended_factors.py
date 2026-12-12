@@ -22,9 +22,12 @@ from .industry_study import FIRST, LAST
 from .provenance import experiment_record
 
 MAX_ARCHIVE_BYTES = 20_000_000
-FIVE = ("Mkt-RF", "SMB", "HML", "RMW", "CMA")
+THREE = ("Mkt-RF", "SMB", "HML")
+FIVE = (*THREE, "RMW", "CMA")
+ORIGINAL_FF3 = tuple(f"FF3_{column}" for column in THREE)
 MODELS = {
-    "ff3": FIVE[:3],
+    "ff3_original": ORIGINAL_FF3,
+    "ff3_ff5_subset": THREE,
     "ff5": FIVE,
     "ff5_mom": (*FIVE, "Mom"),
 }
@@ -96,18 +99,28 @@ def parse_daily_french(
 
 
 def load_controls(
+    three_archive: bytes,
     five_archive: bytes,
     momentum_archive: bytes,
     start: str = FIRST,
     end: str = LAST,
 ) -> pd.DataFrame:
-    """Require exact daily alignment of independently sourced FF5 and Mom ZIPs."""
+    """Keep conventional FF3 distinct from the three-factor FF5 subset.
+
+    In French data, FF5 SMB averages size spreads across three sorts, whereas
+    conventional FF3 SMB uses the size/book-to-market sort. Even the risk-free
+    references are retained separately to permit vintage differences.
+    """
+    three = parse_daily_french(three_archive, (*THREE, "RF"), start, end)
     five = parse_daily_french(five_archive, (*FIVE, "RF"), start, end)
     momentum = parse_daily_french(momentum_archive, ("Mom",), start, end)
-    if not five.index.equals(momentum.index):
-        raise ValueError("five-factor and momentum calendars differ")
+    if not three.index.equals(five.index) or not five.index.equals(momentum.index):
+        raise ValueError("traditional FF3, FF5 and momentum calendars differ")
     five["Mom"] = momentum["Mom"]
-    return five[[*FIVE, "Mom", "RF"]]
+    for name in THREE:
+        five[f"FF3_{name}"] = three[name]
+    five["FF3_RF"] = three["RF"]
+    return five[[*FIVE, "Mom", "RF", *ORIGINAL_FF3, "FF3_RF"]]
 
 
 def attribute(
@@ -128,12 +141,13 @@ def attribute(
     if model not in MODELS:
         raise ValueError("unknown predeclared factor model")
     names = MODELS[model]
+    rf_name = "FF3_RF" if model == "ff3_original" else "RF"
     if (
         not isinstance(returns.index, pd.DatetimeIndex)
         or not returns.index.equals(controls.index)
         or not returns.index.is_unique
         or not returns.index.is_monotonic_increasing
-        or not set((*names, "RF")).issubset(controls.columns)
+        or not set((*names, rf_name)).issubset(controls.columns)
         or type(lags) is not int
         or type(sessions) is not int
         or lags < 0
@@ -147,7 +161,7 @@ def attribute(
     )
     y = returns.to_numpy(dtype=float)
     if not spread:
-        y = y - controls["RF"].to_numpy(dtype=float)
+        y = y - controls[rf_name].to_numpy(dtype=float)
     if (
         not np.isfinite(x).all()
         or not np.isfinite(y).all()
@@ -167,6 +181,9 @@ def attribute(
     total = float(np.square(y - y.mean()).sum())
     result: dict[str, float | int | str] = {
         "model": model,
+        "factor_source": (
+            "original_ff3_archive" if model == "ff3_original" else "ff5_family"
+        ),
         "estimand": "paired_spread" if spread else "account_excess_rf",
         "nobs": len(y),
         "hac_lags": lags,
@@ -185,7 +202,11 @@ def attribute(
 
 
 def run_attribution(
-    study: Path, five_archive: Path, momentum_archive: Path, output: Path
+    study: Path,
+    three_archive: Path,
+    five_archive: Path,
+    momentum_archive: Path,
+    output: Path,
 ) -> None:
     """Add exploratory controls to ALL existing frozen study accounts and contrasts.
 
@@ -214,9 +235,15 @@ def run_attribution(
     ]
     if len(actual) != len(expected) or set(actual) != expected:
         raise ValueError("study accounts incomplete, duplicated or replaced")
+    three_raw = three_archive.read_bytes()
     five_raw = five_archive.read_bytes()
     momentum_raw = momentum_archive.read_bytes()
-    controls = load_controls(five_raw, momentum_raw)
+    original_digest = original.get("data", {}).get("factor_archive", {}).get("sha256")
+    if not isinstance(original_digest, str) or len(original_digest) != 64:
+        raise ValueError("original study has no bound FF3 archive identity")
+    if hashlib.sha256(three_raw).hexdigest() != original_digest:
+        raise ValueError("traditional FF3 ZIP differs from the original study")
+    controls = load_controls(three_raw, five_raw, momentum_raw)
     accounts: dict[tuple[str, float, str], pd.Series] = {}
     hashes: dict[str, str] = {}
     for phase, cost, name in sorted(expected):
@@ -245,6 +272,7 @@ def run_attribution(
         "study_manifest_sha256": hashlib.sha256(
             (study / "manifest.json").read_bytes()
         ).hexdigest(),
+        "original_ff3_archive_sha256": hashlib.sha256(three_raw).hexdigest(),
         "five_factor_archive_sha256": hashlib.sha256(five_raw).hexdigest(),
         "momentum_archive_sha256": hashlib.sha256(momentum_raw).hexdigest(),
         "daily_input_sha256": hashes,
@@ -282,14 +310,21 @@ def run_attribution(
 
 
 def main() -> None:
-    """Evaluate post-hoc FF3, FF5, FF5+Mom controls without rerunning strategies."""
+    """Run source-separated FF3/FF5/Mom controls without strategy reruns."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, required=True)
+    parser.add_argument("--three-archive", type=Path, required=True)
     parser.add_argument("--five-archive", type=Path, required=True)
     parser.add_argument("--momentum-archive", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    run_attribution(args.study, args.five_archive, args.momentum_archive, args.output)
+    run_attribution(
+        args.study,
+        args.three_archive,
+        args.five_archive,
+        args.momentum_archive,
+        args.output,
+    )
     print("Completed post-hoc attribution; not independent confirmation.")
 
 

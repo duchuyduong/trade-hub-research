@@ -30,7 +30,7 @@ A separate opt-in adapter supports restricted Alpaca paper orders. Live routing 
 | [Lifecycle simulator](trade_hub/research/market.py) | Security states, stale prices, terminal settlements, capacity and short borrowing |
 | [Corporate actions](trade_hub/data/corporate_actions.py) and [acceptance](trade_hub/research/equity/acceptance.py) | Reinvested distributions, session gaps and the evidence required before evaluation |
 | [Filing vintages](trade_hub/research/fundamentals.py) | Public availability, restatements and accrual definitions |
-| [Post-hoc factor attribution](docs/factor-attribution.md) | Descriptive FF3 / FF5 / FF5-plus-momentum controls and independently validated paired FIP-minus-momentum regressions |
+| [Post-hoc factor attribution](docs/factor-attribution.md) | Source-separated traditional FF3 / FF5 controls, paired FIP-minus-momentum attribution and independent regression oracles |
 | [Statistical validation](trade_hub/research/validation.py) and [FF3](trade_hub/research/factor_model.py) | Rolling selection, paired inference, Holm families and HAC errors |
 | [Independent references](tests_research/test_independent_references.py) | SciPy optimisation and root checks, statsmodels and manual accounts |
 | [Validation tests](tests_research/) | Independent share-ledger and analytical references, temporal invariants, edge cases and provider tests |
@@ -66,10 +66,10 @@ with reproducibility identifiers. **Synthetic experiments validate mechanics onl
 not economic profitability. Re-run with a *new* output directory if prior results
 already exist.
 
-The **0.5.0rc1** software candidate passed **272 maintained tests** on each of
+The published **0.5.0rc1** baseline passed **272 maintained tests** on each of
 Python 3.11, 3.12 and 3.13, with **87.23% combined coverage**. These are
 software-verification results, not evidence of historical investment performance.
-For the final release, verify that its exact commit passed all four jobs in
+For later changes on `main`, use the latest commit-specific job results in
 [GitHub Actions](https://github.com/duchuyduong/trade-hub-research/actions/workflows/research.yml).
 
 ## Run a local paper session

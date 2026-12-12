@@ -49,10 +49,10 @@
     },
     {
       "path": "README.md",
-      "sha256": "bd37be1977f526774457048fdfa984a645f0b90e55804882627653cb996eca36",
+      "sha256": "209380491a4be94689d0f5fd99ce989b6b231ec203755065a9529547b7668d26",
       "classification": "protocol_or_documentation",
       "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
-      "origin": "post-hoc scientific reproducibility extension; original evidence retained"
+      "origin": "source-separated FF3 scientific-validity correction and independent tests"
     },
     {
       "path": "SECURITY.md",
@@ -107,10 +107,10 @@
     },
     {
       "path": "docs/factor-attribution.md",
-      "sha256": "b13f8074dce193baf96b4027f079e4dd1989076d85c54b9a1237ebf4bbafaa5f",
+      "sha256": "f7a877d82aa57f4f22289ca23f8817773b6576fdb1998ba77579721f640155d5",
       "classification": "protocol_or_documentation",
       "source_sha256": "b13f8074dce193baf96b4027f079e4dd1989076d85c54b9a1237ebf4bbafaa5f",
-      "origin": "new first-party exploratory factor-attribution implementation and tests"
+      "origin": "source-separated FF3 scientific-validity correction and independent tests"
     },
     {
       "path": "docs/historical-equity-amendment.md",
@@ -128,10 +128,10 @@
     },
     {
       "path": "docs/industry-study.md",
-      "sha256": "f2aae55df4a812c299a9acf8118cec6a33eefeb73e4c5093cef7176aeb8d3315",
+      "sha256": "2157bd440c922f15641c8ba7bb64b905b82fa406147c507d97298161e159bc2e",
       "classification": "protocol_or_documentation",
       "source_sha256": "79d314ff97c9f5dd7d6d61e3999ac391c60b8939f2b54601eff5492f8362e58b",
-      "origin": "post-hoc scientific reproducibility extension; original evidence retained"
+      "origin": "source-separated FF3 scientific-validity correction and independent tests"
     },
     {
       "path": "docs/licensing.md",
@@ -345,10 +345,10 @@
     },
     {
       "path": "tests_research/test_extended_factors.py",
-      "sha256": "c46109674451b1c5c9f2d816497c02ad68278ac7254f3d89e568f442ed18b3ec",
+      "sha256": "f6e4a9bda0477e0c0cba590c8b88a5bb52fc5299c90807547a12686cf0af1d9a",
       "classification": "artificial_tests",
       "source_sha256": "c46109674451b1c5c9f2d816497c02ad68278ac7254f3d89e568f442ed18b3ec",
-      "origin": "new first-party exploratory factor-attribution implementation and tests"
+      "origin": "source-separated FF3 scientific-validity correction and independent tests"
     },
     {
       "path": "tests_research/test_factor_model.py",
@@ -579,10 +579,10 @@
     },
     {
       "path": "trade_hub/research/extended_factors.py",
-      "sha256": "05059c22c85a0b83c79d06eaf31af0f948582f9b089f3d212ab69e164ffd4f5c",
+      "sha256": "2250ce8fff9962208c5a488b763c52e9cb4906e8920770e81681ca724f8acf86",
       "classification": "source",
       "source_sha256": "05059c22c85a0b83c79d06eaf31af0f948582f9b089f3d212ab69e164ffd4f5c",
-      "origin": "new first-party exploratory factor-attribution implementation and tests"
+      "origin": "source-separated FF3 scientific-validity correction and independent tests"
     },
     {
       "path": "trade_hub/research/factor_model.py",
