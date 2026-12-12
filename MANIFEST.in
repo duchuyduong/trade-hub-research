@@ -1,0 +1,14 @@
+include AGENTS.md CONTRIBUTING.md SECURITY.md constraints.txt requirements-research.lock
+recursive-include tests_research *.py
+recursive-include scripts *.py
+recursive-include docs *.md
+recursive-include .github/workflows *.yml
+# Raw/provider data and generated runs are deliberately excluded.
+prune results
+prune artifacts
+prune data
+prune initial
+global-exclude __pycache__ *.py[cod] .DS_Store .env *.sqlite *.sqlite3 *.db
+include THIRD_PARTY_NOTICES.md
+recursive-include release *.json
+global-exclude *.parquet *.arrow *.feather *.csv *.zip *.png *.pdf

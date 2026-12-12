@@ -1,0 +1,25 @@
+# Independent review of PR #6
+
+Reviewed baseline: `feature/historical-equity-research`, exact commit `4284b65692094bf7d23737027afc4a8475492c04`. This review prepares a separate candidate; the original repository, PR, branch heads, tests, reports and data remain unchanged. Original workflow success was evidence to inspect, not proof of mathematical or data correctness.
+
+## Accounting and research conclusions
+
+The forward cash/split identity follows independently from shares: after S new shares per old share, cash qSD reinvested at C yields qS(1+D/C) shares, hence gross wealth S(C+D)/C_previous. This is correct under the documented post-split dividend basis and close-reinvestment convention. It cannot price missing child securities, rights or other noncash entitlements. Segments after unknown exchange sessions must remain separate, and unknown payoffs cannot be imputed. The fixed/lifecycle engines trade fractional total-return wealth units; short signed reinvestment is not a raw-share broker statement. Actual collateral, financing, margin calls, locates and executable prices remain outside the evidence.
+
+The original 20 selected tracks and all 126 planned primary accounts remain blocked. Structural price completeness is not corporate-action or issuer continuity. Five tracks have unresolved action conflicts; the [registry](../../release/blocked-primary.json) retains every selected security. No name, conflict or poorly performing strategy was deleted. The six-stock reference basket is survivor-conditioned and chosen for action verification; it cannot identify broad-market alpha or fully distinguish rank variants when too few sleeve candidates exist. Negative incremental FIP findings remain unchanged. Holm/bootstrap and factor/HAC diagnostics cannot correct unknown universe selection or repeated use of a holdout. No used holdout is retuned.
+
+Independent share-ledger/fee-root tests verify the declared wealth-unit account and share signal code deliberately. They do not independently authenticate source distributions or broker feasibility. Source snapshots preserve exact values and controls; their hashes identify bytes and observed vintages, not historical publication dates, ownership or market truth. Fundamental fiscal ends remain ineligible as public availability timestamps. Gross caps are target/opening controls; realised drift breaches must remain visible.
+
+## Release findings and implemented candidate fixes
+
+| Finding | Evidence | Candidate action |
+|---|---|---|
+| R1: acceptance did not recheck parent evidence or liquidity | The baseline pure receipt function accepted artificial panel bytes after parent and volume changes. No strategy/historical account was executed for the demonstration. | Version-two receipts bind and recheck exact prices, raw dollar volume, comparison receipt/report and per-session evidence. Assessment compares the exact panel's returns/liquidity with those evidence rows. Legacy/unbound receipts require explicit revalidation. |
+| R2: study role/protocol and periods could be mixed | `run_study` accepted receipt role without enforcing the frozen primary versus sensitivity period scope. | Recheck protocol digest and restrict execution to the declared role and frozen period set, before parsing factors or evaluating strategies. Tests reject role swapping and arbitrary period changes. |
+| R3: null security identity could pass one-track validation | `nunique()` ignores missing identities. | Reject missing symbols explicitly; preserve actual source values and all existing corporate-action conventions. |
+| R4: legacy CI would require original history | Its checkout steps reference preserved original commits and execute obsolete branches. | Exclude the workflow entirely; clean CI never fetches original refs, uses no real dataset/credential and scans its own full new history. |
+| R5: publication scope / licensing not established by clean tree | Numerical aggregates/reports and legacy history have separate rights/security decisions. | Explicit per-file allowlist, whole-class output withholding, third-party inventory, owner authorship attestation and no project licence choice. |
+
+The gate is a local integrity control, not a signed attestation against a hostile operator who replaces all data and receipts. This limitation is explicit. New fixture versions add the required evidence and scope rather than weakening existing mathematical expectations. New regression tests exercise stale parents, changed panels/volume/protocol, unavailable evidence, legacy or edited blocked receipts, mismatched roles, unfrozen periods and missing identities. Existing portfolio, causal, numerical and negative research expectations are retained.
+
+The candidate's private reproducibility checks compare frozen inputs/parameters with the original outputs without optimising or selecting on outcomes. Their actual results and limitations are recorded in [verification](verification.md). No broad-equity acceptance, public release or licence approval follows from software verification.

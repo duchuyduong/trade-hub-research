@@ -1,0 +1,88 @@
+{
+  "scope": "Blocked experiment registry, not market observations or performance results",
+  "source_commit": "4284b65692094bf7d23737027afc4a8475492c04",
+  "status": "blocked_before_performance",
+  "selected_symbols": [
+    "BRK-A",
+    "MSFT",
+    "INTC",
+    "CSCO",
+    "EBAY",
+    "PFE",
+    "GE",
+    "CAR",
+    "BB",
+    "C",
+    "AMAT",
+    "VEON",
+    "QCOM",
+    "WMT",
+    "XOM",
+    "JCI",
+    "MSI",
+    "AMGN",
+    "IBM",
+    "BAC"
+  ],
+  "replacement_allowed": false,
+  "issues": [
+    {
+      "symbol": "CAR",
+      "reason": "unresolved action/coverage conflict",
+      "action_conflicts": 1,
+      "missing_reference_sessions": 0
+    },
+    {
+      "symbol": "EBAY",
+      "reason": "unresolved action/coverage conflict",
+      "action_conflicts": 1,
+      "missing_reference_sessions": 0
+    },
+    {
+      "symbol": "GE",
+      "reason": "unresolved action/coverage conflict",
+      "action_conflicts": 1,
+      "missing_reference_sessions": 0
+    },
+    {
+      "symbol": "JCI",
+      "reason": "unresolved action/coverage conflict",
+      "action_conflicts": 2,
+      "missing_reference_sessions": 0
+    },
+    {
+      "symbol": "MSI",
+      "reason": "unresolved action/coverage conflict",
+      "action_conflicts": 2,
+      "missing_reference_sessions": 0
+    }
+  ],
+  "planned_accounts": 126,
+  "strategies": [
+    "buy_hold",
+    "momentum",
+    "fip_long",
+    "fip_short",
+    "fip_combined",
+    "mean_reversion",
+    "trend",
+    "low_volatility",
+    "minimum_variance",
+    "risk_parity",
+    "beta_neutral_momentum",
+    "momentum_long",
+    "momentum_short",
+    "fip_momentum"
+  ],
+  "periods": [
+    "development",
+    "holdout",
+    "full"
+  ],
+  "one_way_bps": [
+    0,
+    5,
+    20
+  ],
+  "negative_findings": "Ancillary survivor-conditioned FIP combined underperformed ordinary momentum; no positive incremental effect established. Original numerical reports retained unchanged in the original private repository pending output rights review."
+}

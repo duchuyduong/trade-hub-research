@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "scope": "Proposed private source/protocol/metadata-only transfer; no public licence or dataset/output distribution grant",
+  "authority": "Requires explicit owner approval recorded separately; this inventory does not self-approve rights.",
+  "source_commit": "4284b65692094bf7d23737027afc4a8475492c04",
+  "self_binding": "This file lists itself with null SHA-256; its bytes are bound by the external approval digest and final Git commit.",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "57df70f4e66cfc9ffe70630d03cfb4f9ef1943bbc757b54b85b4bdf01ece5c2f",
+      "classification": "metadata_or_configuration",
+      "source_sha256": "57df70f4e66cfc9ffe70630d03cfb4f9ef1943bbc757b54b85b4bdf01ece5c2f",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": ".github/workflows/research.yml",
+      "sha256": "850d012faa3253d33d447e20acef429c958fa789ad14484e153457980f100f05",
+      "classification": "ci_or_verification",
+      "source_sha256": "bc7fabe8b5e0bb231c2a80abf537c9335a9e291d41637286006ce94975f61ede",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "b9f1ee8a453257e474bd5ceadf8afd542ad2837730959962716ce91c170afd94",
+      "classification": "metadata_or_configuration",
+      "source_sha256": "b9f1ee8a453257e474bd5ceadf8afd542ad2837730959962716ce91c170afd94",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "225e9be4a459b5f35cc068845652ba8ffae55382b490aad6f404565c16213c61",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "0711ae4a603668e747a8c4695ad36dc9b4d90f306e784fb01160c353a8d51cbf",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "36823e642b54b33bc10896bfd8a8ee258f86784fbfe4c6f1ab1fa3bd1b4b7140",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "164d5d7e17f9bd608f9781f77e020b8f70e611f4c440ceb622719aead117ad4a",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "MANIFEST.in",
+      "sha256": "11a1a744f4c0a2e3433df52a718f47e03878dc82dee5b2899ba1652ec39b0987",
+      "classification": "metadata_or_configuration",
+      "source_sha256": "f5b27c20fd560c0ea026d1b30c90e667d64912edb2712ed8f5a5c47c7e31e076",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "README.md",
+      "sha256": "127557757a06655aa6e38fb145bba71c81dac605c080821089fa76277c3b3d87",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "c465d7401dc718fc90da4267876ee4ca866d5f7796bc7bad6be6b3615f90444f",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "f9c68f68f6573cdf2ae076aabf499896043c70df0852dd4d5adc9d5bf9407dc7",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "8671792f8c02352524b713ee52bc3ba131ac69cb7d0295200f0d3391021fc43f",
+      "classification": "protocol_or_documentation",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "constraints.txt",
+      "sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
+      "classification": "metadata_or_configuration",
+      "source_sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "docs/data-migration.md",
+      "sha256": "7926a771ca7d50d1d17bc424b620414146fd5164deb1e36f11b6b9c9edb980a6",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "c6bc4bc7b8704987120740d5a10ff784ccc7308b783d4650bb8637c9f7651129",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "docs/historical-equity-amendment.md",
+      "sha256": "7fc2556bfc9d30d7c956d2b2d28b1db6918e17df3fc20b5a137cb7349751a899",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "7fc2556bfc9d30d7c956d2b2d28b1db6918e17df3fc20b5a137cb7349751a899",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "docs/historical-equity-protocol.md",
+      "sha256": "e538d6e281cf98cceb54049f1835ebf578f79d585fa805bf2d2505ee833f9b1b",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "e538d6e281cf98cceb54049f1835ebf578f79d585fa805bf2d2505ee833f9b1b",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "docs/industry-study.md",
+      "sha256": "ddc1d63f16b0d4c70edf8bc45ce78fb4aec777270f4c17bb5c188410bd559ba9",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "79d314ff97c9f5dd7d6d61e3999ac391c60b8939f2b54601eff5492f8362e58b",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "docs/licensing.md",
+      "sha256": "01f0103a994a09412a99acc5d55e52bab7fbee6932dc3945f2847ebf67a67a57",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "dade7a3032d7d05736622b0057e515550e6947b3a02307c0e9c108be45453927",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "docs/lifecycle.md",
+      "sha256": "af31a58164b5bde30236d85328d8fec6fa0f3eafc3c4ee90db2e17777d292d48",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "af31a58164b5bde30236d85328d8fec6fa0f3eafc3c4ee90db2e17777d292d48",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "docs/mathematics.md",
+      "sha256": "5290f2990b5da5caf55ccf544a5076cf6acff4b22e84ea5bcfecc51612587fb0",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "5290f2990b5da5caf55ccf544a5076cf6acff4b22e84ea5bcfecc51612587fb0",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "docs/provider.md",
+      "sha256": "51772902ba555774047a5c1e2f1770f5ef8f0ad2285377c9930c17da64a5507f",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "51772902ba555774047a5c1e2f1770f5ef8f0ad2285377c9930c17da64a5507f",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "docs/release-checklist.md",
+      "sha256": "6a3710f6a412a72b865005c4452d8bbf1136d4ab1633f459d257beaf50ac8def",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "ec0a40f2798221397e1ec7a5a669a4496f5667607b831ba807da249435c5e686",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "docs/release/pr6-review.md",
+      "sha256": "f5135e68f514030d173e35220d64785793de60c96a8dd03b3874525e15a60b1b",
+      "classification": "protocol_or_documentation",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "docs/release/research-status.md",
+      "sha256": "6d62cca2c94bf279999ac97fec4eda04433cebf107dbc888543ba79637d9828d",
+      "classification": "protocol_or_documentation",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "docs/release/transfer.md",
+      "sha256": "e725abb6649536359c9c04ad326decf7cdf948bfddd8a629ddba5273bd231e4c",
+      "classification": "protocol_or_documentation",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "docs/release/verification.md",
+      "sha256": "982d32f7d63ab09d88a07c57211b5405497c3287da06ca90e6b13e39d9b3d360",
+      "classification": "protocol_or_documentation",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "docs/research.md",
+      "sha256": "80c3813258f78a2d5371e6b95b0713fc01568400de251f262a9e5def1c5aad89",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "0b4acdfe59dc78dc8868c07973061bb0da1a9ab1c70ae34869e9ffe20914fca1",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "44c1e470a8fb3e8ee211dd768f14fe8b681e9fbb3d7253fb4535485332751e97",
+      "classification": "metadata_or_configuration",
+      "source_sha256": "833169c7b8e03211ad51a72f347acd76d3f5fe6bc3681f53b13b257fc2bf9d95",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "release/allowlist.json",
+      "sha256": null,
+      "classification": "metadata_or_configuration",
+      "origin": "new candidate-specific reviewed file",
+      "rights_scope": "metadata, hashes or blocked-experiment registry only; no source market observations or empirical performance arrays"
+    },
+    {
+      "path": "release/blocked-primary.json",
+      "sha256": "6501a20e56b1e08e7fe303f822a5fa182b51021502962232eef93d678c292b4e",
+      "classification": "metadata_or_configuration",
+      "origin": "new candidate-specific reviewed file",
+      "rights_scope": "metadata, hashes or blocked-experiment registry only; no source market observations or empirical performance arrays"
+    },
+    {
+      "path": "release/dependency-licenses.json",
+      "sha256": "0ce162705975e1a4f15b102bc8c124a21a360b48ae20622cde25fb9e1775c382",
+      "classification": "metadata_or_configuration",
+      "origin": "new candidate-specific reviewed file",
+      "rights_scope": "metadata, hashes or blocked-experiment registry only; no source market observations or empirical performance arrays"
+    },
+    {
+      "path": "release/source-provenance.json",
+      "sha256": "0923e418e2ed97e27fdc8ba1ee382e4310af7bea934387dcc638683b80074bc5",
+      "classification": "metadata_or_configuration",
+      "origin": "new candidate-specific reviewed file",
+      "rights_scope": "metadata, hashes or blocked-experiment registry only; no source market observations or empirical performance arrays"
+    },
+    {
+      "path": "requirements-research.lock",
+      "sha256": "2bab82e45d69ce3d0ed39851f3833b0b280cbbf08fafcb076cd45516a38a6a38",
+      "classification": "metadata_or_configuration",
+      "source_sha256": "2bab82e45d69ce3d0ed39851f3833b0b280cbbf08fafcb076cd45516a38a6a38",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "scripts/audit_release.py",
+      "sha256": "0fa7db7cba242b588eeec1a4fe737c7907b56187ce75f58f91669dff70811be5",
+      "classification": "ci_or_verification",
+      "source_sha256": "0fa7db7cba242b588eeec1a4fe737c7907b56187ce75f58f91669dff70811be5",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "scripts/install_gitleaks.py",
+      "sha256": "0be4758e24b2f8a47e74b6823b536c716db9af67ced0900eb6222f99f246e9e7",
+      "classification": "ci_or_verification",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "scripts/verify_allowlist.py",
+      "sha256": "8d5a5d6abe24a20c4f16a016f6dd8efb5f7129825c80a1899dd5eeb2055181f1",
+      "classification": "ci_or_verification",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "tests_research/quality_fixtures.py",
+      "sha256": "f6cfd84e2e69d850d926133352998400c7d8c06ca913fb03d0cda8fa0629dfd0",
+      "classification": "artificial_tests",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "tests_research/test_acceptance_integrity.py",
+      "sha256": "8ce43980e1809766235548ba1760aed8cb51a183242080f1deb72647dc5a5f37",
+      "classification": "artificial_tests",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "tests_research/test_allocations_validation.py",
+      "sha256": "3b43b1473cbb402304be4f55b157031a8aaac30099e54f86a544e10725fb9cfd",
+      "classification": "artificial_tests",
+      "source_sha256": "3b43b1473cbb402304be4f55b157031a8aaac30099e54f86a544e10725fb9cfd",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_audit_regressions.py",
+      "sha256": "18bd4111f4060755439400f9e499599a3969109805c5f737f7c9e9b2275f364c",
+      "classification": "artificial_tests",
+      "source_sha256": "18bd4111f4060755439400f9e499599a3969109805c5f737f7c9e9b2275f364c",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_cli.py",
+      "sha256": "a1acfe4ec1c2f064ae0e960765686f940abd5d9736b978841a1b18e6a5ec6b42",
+      "classification": "artificial_tests",
+      "source_sha256": "a1acfe4ec1c2f064ae0e960765686f940abd5d9736b978841a1b18e6a5ec6b42",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_engine.py",
+      "sha256": "de05e9c2d5f18318bf6edf187ff4941fddfd7c82a7f8616cf8ef801a90a02797",
+      "classification": "artificial_tests",
+      "source_sha256": "de05e9c2d5f18318bf6edf187ff4941fddfd7c82a7f8616cf8ef801a90a02797",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_factor_model.py",
+      "sha256": "4f6624060ddf43eae15a55ee22c76c071da86f6412a67fffe4770749a538c7e1",
+      "classification": "artificial_tests",
+      "source_sha256": "4f6624060ddf43eae15a55ee22c76c071da86f6412a67fffe4770749a538c7e1",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_historical_equity.py",
+      "sha256": "138320c5904b44a4886baa8b24d9155fc310cbc5cf18410d715788884a4a533b",
+      "classification": "artificial_tests",
+      "source_sha256": "85c75282c0e3fe0e002748aa8c1c60a3c820e8adfe614b1490bdac740aac91c3",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "tests_research/test_http_integration.py",
+      "sha256": "225e0a7fd4706d39fe2f6ddbead0bd02cb1ce51ebf336a4b6cd019f257d30ca4",
+      "classification": "artificial_tests",
+      "source_sha256": "225e0a7fd4706d39fe2f6ddbead0bd02cb1ce51ebf336a4b6cd019f257d30ca4",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_independent_references.py",
+      "sha256": "a74c4c61d914bbe4f492bfe79542af87945dee9ff5d4ad759f078e3f20ee963c",
+      "classification": "artificial_tests",
+      "source_sha256": "a74c4c61d914bbe4f492bfe79542af87945dee9ff5d4ad759f078e3f20ee963c",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_industry_study.py",
+      "sha256": "d0118ee2952bf1dacb146b115ca4f66cd64ba7793bc51ff3306459b52677842b",
+      "classification": "artificial_tests",
+      "source_sha256": "d0118ee2952bf1dacb146b115ca4f66cd64ba7793bc51ff3306459b52677842b",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_ingestion.py",
+      "sha256": "ab31c3a1995092e1792cdc9916550601dc7a899feb0fa4f1f7f28607f825122f",
+      "classification": "artificial_tests",
+      "source_sha256": "ab31c3a1995092e1792cdc9916550601dc7a899feb0fa4f1f7f28607f825122f",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_market.py",
+      "sha256": "3ebf7078bbf431b35f0f9db226e0a8ccc1f7f84c699712bd5f361b4b22797b02",
+      "classification": "artificial_tests",
+      "source_sha256": "3ebf7078bbf431b35f0f9db226e0a8ccc1f7f84c699712bd5f361b4b22797b02",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_publication_allowlist.py",
+      "sha256": "7bfd27b0c4ddf9fe95e8785842671541a3f91bb927285bb92739d70225fccac3",
+      "classification": "artificial_tests",
+      "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "tests_research/test_recovery.py",
+      "sha256": "970e71bcc4ee655d320c2241739e5027fb2e480a5abe0832698bbf892f03b5e4",
+      "classification": "artificial_tests",
+      "source_sha256": "970e71bcc4ee655d320c2241739e5027fb2e480a5abe0832698bbf892f03b5e4",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_recovery_pipeline.py",
+      "sha256": "2bc496d4574c981fc6548fd74c94c7a5bf1f0b6edbe9c4478622e7225a7cc7e7",
+      "classification": "artificial_tests",
+      "source_sha256": "2bc496d4574c981fc6548fd74c94c7a5bf1f0b6edbe9c4478622e7225a7cc7e7",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_robustness.py",
+      "sha256": "2d1de0ba97edfc94212d95f2941e6afd3b81450b2eb15a1891496ef5b1980516",
+      "classification": "artificial_tests",
+      "source_sha256": "2d1de0ba97edfc94212d95f2941e6afd3b81450b2eb15a1891496ef5b1980516",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "source",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/data/__init__.py",
+      "sha256": "49f36eabac299270eb02bc499a34bc180fb504dd6532604359de45bce856eb85",
+      "classification": "source",
+      "source_sha256": "49f36eabac299270eb02bc499a34bc180fb504dd6532604359de45bce856eb85",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/data/__main__.py",
+      "sha256": "f5cb54ca8df1f335103ff7e18b0da9d91428fa7f9b4d73d3cdac4e044c5314b2",
+      "classification": "source",
+      "source_sha256": "f5cb54ca8df1f335103ff7e18b0da9d91428fa7f9b4d73d3cdac4e044c5314b2",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/data/corporate_actions.py",
+      "sha256": "3db516f0cf973536cf2befdf098cd3788f1a8bad17fa5c99daf565945c013c96",
+      "classification": "source",
+      "source_sha256": "a035a6ce82e2a14e4859aee1272a2d1d104ef0338d6213f002985c568e0f20f5",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "trade_hub/data/ingestion.py",
+      "sha256": "0748c013f020c9286c012ccb50ae1b48792eac9b488c8724baeaa831da53b2e7",
+      "classification": "source",
+      "source_sha256": "0748c013f020c9286c012ccb50ae1b48792eac9b488c8724baeaa831da53b2e7",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/data/reconstructed.py",
+      "sha256": "671ae8363ab59841a615e17b83afdbaa56a3459de49a2d52abebe06e726f297c",
+      "classification": "source",
+      "source_sha256": "671ae8363ab59841a615e17b83afdbaa56a3459de49a2d52abebe06e726f297c",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/data/recovery.py",
+      "sha256": "360f80b50f5ce863c6fe4d75a93278449df5937392bffc8b40904fbf6839f773",
+      "classification": "source",
+      "source_sha256": "360f80b50f5ce863c6fe4d75a93278449df5937392bffc8b40904fbf6839f773",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/data/recovery_audit.py",
+      "sha256": "14d1528e587f5e84604a500f9e44cb474aaaf40563e65fed595d37197e744a77",
+      "classification": "source",
+      "source_sha256": "14d1528e587f5e84604a500f9e44cb474aaaf40563e65fed595d37197e744a77",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/__init__.py",
+      "sha256": "a4d4637a7316781f240a5a3823075b434e43e499a6a5d7e4b9beb7dcea5abe79",
+      "classification": "source",
+      "source_sha256": "a4d4637a7316781f240a5a3823075b434e43e499a6a5d7e4b9beb7dcea5abe79",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/__main__.py",
+      "sha256": "cf69826745d851356581efd62feb89141afa6b667420db824f92107279239726",
+      "classification": "source",
+      "source_sha256": "cf69826745d851356581efd62feb89141afa6b667420db824f92107279239726",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/allocations.py",
+      "sha256": "f234c594e53f5826bed616e79846aed6f16d091f63eda5072ade8519639eae87",
+      "classification": "source",
+      "source_sha256": "f234c594e53f5826bed616e79846aed6f16d091f63eda5072ade8519639eae87",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/engine.py",
+      "sha256": "d1532c134b829a9ea5b3d6a9c68bc13886e4c20561015676e3d4748ecbe55cbc",
+      "classification": "source",
+      "source_sha256": "d1532c134b829a9ea5b3d6a9c68bc13886e4c20561015676e3d4748ecbe55cbc",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/equity/__init__.py",
+      "sha256": "e331dc65101cc360a6b7794261f737eac502e6a52b899768069f9460e1d41659",
+      "classification": "source",
+      "source_sha256": "e331dc65101cc360a6b7794261f737eac502e6a52b899768069f9460e1d41659",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/equity/acceptance.py",
+      "sha256": "172a749a3fea9caabfdd9f1e9851dd191afe135e69d1a44838e8b0ef2f03933c",
+      "classification": "source",
+      "source_sha256": "9e4328b90ebea865e8343759cf3429ef95cbeb1e90743c687d8d3a25dbc122b5",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "trade_hub/research/equity/accounting.py",
+      "sha256": "02def23df50dfb3aaed4b2ac1ed985ef2225579f1068e5a038a6187a3d8c3cb8",
+      "classification": "source",
+      "source_sha256": "02def23df50dfb3aaed4b2ac1ed985ef2225579f1068e5a038a6187a3d8c3cb8",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/equity/dataset.py",
+      "sha256": "ae2d50f308f78c8c4ed30d59e7d950de6e79b9f316cd01091de940ca5d0c79b4",
+      "classification": "source",
+      "source_sha256": "ae2d50f308f78c8c4ed30d59e7d950de6e79b9f316cd01091de940ca5d0c79b4",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/equity/figures.py",
+      "sha256": "8842463ba2006a1767c28d83191bf59d98b8e709b85efd77a4190d34bf7271c8",
+      "classification": "source",
+      "source_sha256": "8842463ba2006a1767c28d83191bf59d98b8e709b85efd77a4190d34bf7271c8",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/equity/references.py",
+      "sha256": "006ead8aaf504cfa4b083e14bd65e8e282c57f7cd945bce2267b1979efc474b7",
+      "classification": "source",
+      "source_sha256": "006ead8aaf504cfa4b083e14bd65e8e282c57f7cd945bce2267b1979efc474b7",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/equity/study.py",
+      "sha256": "0c55486621d4369a8d49b02fb1d0b8cd3e8d2934a0ba0b92f9e1f1e71113f5cb",
+      "classification": "source",
+      "source_sha256": "392f930c81b38f762b48d8246cab5cfc81b53656e6eed1c76730406e58c8ae1e",
+      "origin": "reviewed candidate change from baseline"
+    },
+    {
+      "path": "trade_hub/research/factor_model.py",
+      "sha256": "d4812e639594cf0e1380efa3952371c8ffcc0d1dc745e5a657aca3e8873c1d53",
+      "classification": "source",
+      "source_sha256": "d4812e639594cf0e1380efa3952371c8ffcc0d1dc745e5a657aca3e8873c1d53",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/fundamentals.py",
+      "sha256": "3436b61432668161c41aa581a3bf3aa701d373388f8594434b5fbf8e6dfd8a6e",
+      "classification": "source",
+      "source_sha256": "3436b61432668161c41aa581a3bf3aa701d373388f8594434b5fbf8e6dfd8a6e",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/industry_study.py",
+      "sha256": "57b21094a711470bd0267893aaa32ae3e3d80563b9af3c983b5904f12c4edb38",
+      "classification": "source",
+      "source_sha256": "57b21094a711470bd0267893aaa32ae3e3d80563b9af3c983b5904f12c4edb38",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/lifecycle.py",
+      "sha256": "88c747ec220848be8f3ebd2f622e6e3a5b7633d29b191b2187191defb41be11b",
+      "classification": "source",
+      "source_sha256": "88c747ec220848be8f3ebd2f622e6e3a5b7633d29b191b2187191defb41be11b",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/market.py",
+      "sha256": "d3e88991ff29c5fd1f4341fb65138b08dacc8a79167fa649bf3c3df2b04c2ac5",
+      "classification": "source",
+      "source_sha256": "d3e88991ff29c5fd1f4341fb65138b08dacc8a79167fa649bf3c3df2b04c2ac5",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/provenance.py",
+      "sha256": "9eadde526c6c29d3ae0b557578c196206b29ca5641fa465fae94d9ac32e2d470",
+      "classification": "source",
+      "source_sha256": "9eadde526c6c29d3ae0b557578c196206b29ca5641fa465fae94d9ac32e2d470",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/robustness.py",
+      "sha256": "2abd79ca6e7160d5f682edc6ef4964adf36e50d031ed6534536df67292be804a",
+      "classification": "source",
+      "source_sha256": "2abd79ca6e7160d5f682edc6ef4964adf36e50d031ed6534536df67292be804a",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/research/validation.py",
+      "sha256": "559de0abbc302c749a9f3c615685cbcfe1fe697515ff2852af5cd31fee3a2bc3",
+      "classification": "source",
+      "source_sha256": "559de0abbc302c749a9f3c615685cbcfe1fe697515ff2852af5cd31fee3a2bc3",
+      "origin": "byte-identical baseline"
+    }
+  ]
+}

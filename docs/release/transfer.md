@@ -1,0 +1,13 @@
+# Fresh-history private transfer policy
+
+Source baseline: `duchuyduong/trade_hub`, commit `4284b65692094bf7d23737027afc4a8475492c04`. Only individually listed, reviewed files are proposed for the new private `trade-hub-research` candidate. No clone, bundle, mirror, remote-ref fetch, object alternates or original `.git` transfer is permitted. The original repository and all original refs/reports/data remain unchanged.
+
+The [exact allowlist](../../release/allowlist.json) contains each proposed path, SHA-256 and origin/classification. No directory wildcard grants transfer permission. The inventory's own entry is self-referential and is bound by the separately recorded approval digest and final Git commit rather than an impossible hash of itself. Original source hashes and exclusions are recorded in [source provenance](../../release/source-provenance.json); hashes/reference identifiers are provenance metadata, not copied Git objects.
+
+Included scope: maintained Python source and artificial tests, offline CI, reviewed configuration/lock, mathematical/data documentation, unchanged frozen protocols, candidate review/security/licensing records, dependency metadata and the complete blocked-experiment registry. No project licence is selected.
+
+Excluded scope: original history/refs/reflogs, legacy workflow and vendor trees, raw licensed/provider/database inputs, MariaDB directories/backups, Parquet/Arrow/Feather/SQLite data, credentials/configuration with secrets, generated daily outputs, plots/binaries/environments/tool copies and numerical empirical aggregate reports/JSON awaiting rights review. Original audit/branch-inventory reports are retained in the original repository rather than presented as current candidate verification.
+
+Before initial commit/push, the owner must approve this concrete private-transfer scope. After approval, initialize a new root, add only the manifest's files, scan the entire new history with both the project scanner and independent Gitleaks, check no original commit/alternates or unreachable imported objects exist, and verify remote visibility is private. The repository licence, collaborator access, data/output redistribution and any public release remain separate owner decisions. An initial branch is not a merge into the original main.
+
+Final numerical test/experiment logs, scanner receipts and remote CI observations are kept in a separate private evidence directory so raw/daily runtime artifacts can never enter the source transfer. Future allowed-file changes require a refreshed inventory and appropriate rights review; a passing scanner never silently expands the allowlist.

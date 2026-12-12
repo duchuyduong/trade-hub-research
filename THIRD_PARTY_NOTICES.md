@@ -1,0 +1,22 @@
+# Third-party dependency and attribution review
+
+No third-party source tree, dependency wheel, tool binary, market dataset or academic PDF is bundled in this repository. Dependencies are installed separately from the exact hash lock. Their licences remain their respective owners' licences; this document does not select a licence for Trade Hub Research.
+
+The [machine-readable inventory](release/dependency-licenses.json) records 82 locked installed distributions, their available licence metadata, project references and hashes of notice/licence files. Eighty installed distributions provided such files. `packageurl-python` and `pyluach` supplied MIT metadata/classifiers but no installed notice file was found; exact upstream notice provenance remains a distribution-review item. Metadata is evidence, not a legal determination or full cross-platform binary review.
+
+| Component | Evidence / requirement to review |
+|---|---|
+| numpy, pandas, scipy, statsmodels | BSD-family primary licences; NumPy/SciPy binary notice bundles include additional components and platform-specific obligations. Preserve applicable notices if redistributing them. |
+| aiohttp | Installed metadata declares Apache-2.0 AND MIT; preserve the applicable licence/notice material when redistributing covered copies. |
+| PyMySQL, DuckDB | MIT metadata / licence classifiers; retain applicable copyright and permission notices for redistributed copies. |
+| PyArrow, exchange-calendars | Apache-2.0 metadata; review licence/notice and any bundled-component obligations before binary redistribution. |
+| matplotlib | Its own PSF-derived licence/notice bundle; fonts and other bundled components require their own review if copied. |
+| Hypothesis | MPL-2.0 test dependency; no Hypothesis source is copied or modified here. Review covered-file obligations before redistributing modified copies. |
+| Other locked tooling | Full inventory includes typing, test, build and audit dependencies. No blanket licence-compatibility conclusion is made from classifiers alone. |
+| GitHub Actions | Only remote pinned references are used. Their source is not vendored; their own licences and GitHub service terms remain separate. |
+| Gitleaks / GitHub CLI | External audit tools only. Publisher checksums are verified; binaries are kept outside this repository. No scanner licence grant is applied to project code. |
+| Legacy Backtrader | Original history contains GPLv3 vendor material. No Backtrader source or dependency is transferred. Exact nontrivial source-overlap checks found no matches in maintained modules, subject to the limitations in the ownership review. |
+
+Academic equations and research designs are cited in [the mathematical specification](docs/mathematics.md). References are links and bibliographic attribution, not copied papers or an exact-replication claim. Provider datasets and empirical aggregate rights are separate from code licences.
+
+Primary references checked during review: [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository), [Python packaging licence metadata guidance](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/), [Hypothesis licence](https://raw.githubusercontent.com/HypothesisWorks/hypothesis/master/LICENSE.txt), and [Backtrader licence](https://raw.githubusercontent.com/mementum/backtrader/master/LICENSE). No licence text is reproduced here.
