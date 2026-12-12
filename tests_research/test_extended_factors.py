@@ -13,8 +13,8 @@ import pytest
 import statsmodels.api as sm
 from statsmodels.stats.sandwich_covariance import cov_hac
 
-from trade_hub.research.__main__ import strategies
 from trade_hub.research import extended_factors as extension
+from trade_hub.research.__main__ import strategies
 from trade_hub.research.extended_factors import (
     FIVE,
     attribute,

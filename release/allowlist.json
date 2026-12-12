@@ -345,9 +345,9 @@
     },
     {
       "path": "tests_research/test_extended_factors.py",
-      "sha256": "8c3ec7de364a43dd2f52f3a7c6dd7ca9fa62995661d3a22a6cfd37ffabee67ba",
+      "sha256": "c58b5f2785d810d72f72ca0f5089eb1e4e60758ff62764993668ed0e17995a1b",
       "classification": "artificial_tests",
-      "source_sha256": "8c3ec7de364a43dd2f52f3a7c6dd7ca9fa62995661d3a22a6cfd37ffabee67ba",
+      "source_sha256": "c58b5f2785d810d72f72ca0f5089eb1e4e60758ff62764993668ed0e17995a1b",
       "origin": "new first-party exploratory factor-attribution implementation and tests"
     },
     {
