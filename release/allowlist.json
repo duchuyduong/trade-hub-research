@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Source-only 0.4.0rc1 including first-party MIT software and documentation, configuration, tests and review metadata. No dependency binaries, datasets or empirical output rights.",
+  "scope": "Source-only research and paper simulation. No dependency binaries, datasets, credentials or empirical output rights.",
   "authority": "Owner authorised publication subject to verification. This inventory records content identity only.",
   "source_commit": "4284b65692094bf7d23737027afc4a8475492c04",
   "self_binding": "Git binds this inventory with its own SHA-256 recorded in external release evidence.",
@@ -27,18 +27,52 @@
       "origin": "byte-identical baseline"
     },
     {
-      "path": "constraints.txt",
-      "sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
-      "classification": "metadata_or_configuration",
-      "source_sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
-      "origin": "byte-identical baseline"
-    },
-    {
       "path": "CONTRIBUTING.md",
       "sha256": "9fd8fae4430dea534bcaaa6b7e5efa26274a3f514daf42fc6bfe3931bb6b658e",
       "classification": "protocol_or_documentation",
       "source_sha256": "164d5d7e17f9bd608f9781f77e020b8f70e611f4c440ceb622719aead117ad4a",
       "origin": "Maintained publication source updated without changing historical release tag"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "06175bc5f0d57b621a14f060211d81e185ecc4041d7df47bf571d16e282ef36d",
+      "classification": "first_party_code_or_documentation",
+      "source_sha256": null,
+      "origin": "owner-directed post-transfer documentation and MIT licensing; review before public release"
+    },
+    {
+      "path": "MANIFEST.in",
+      "sha256": "5ba0921db39c373371ec6d4f5f84f567636fac542fafddab65592720387a7fd3",
+      "classification": "metadata_or_configuration",
+      "source_sha256": "f5b27c20fd560c0ea026d1b30c90e667d64912edb2712ed8f5a5c47c7e31e076",
+      "origin": "Maintained publication source updated without changing historical release tag"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0d44fd217d81deb12fb69728fef6af0eb188a1e59632e22bfbfe9766db3ad061",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
+      "origin": "Reviewed concise front-page research scope; full methodology and blocked-account records retained unchanged"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "b6b84079e2962f483ea5a1572367cf2915be0337091a53b15ecf9b047afb70d2",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "f9c68f68f6573cdf2ae076aabf499896043c70df0852dd4d5adc9d5bf9407dc7",
+      "origin": "reviewed release change from baseline"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "665d721f9f8947f70283c83e3bc6091e369a6736e69992cf9245d165ce859af0",
+      "classification": "protocol_or_documentation",
+      "origin": "reviewed release revision"
+    },
+    {
+      "path": "constraints.txt",
+      "sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
+      "classification": "metadata_or_configuration",
+      "source_sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
+      "origin": "byte-identical baseline"
     },
     {
       "path": "docs/data-migration.md",
@@ -91,10 +125,10 @@
     },
     {
       "path": "docs/provider.md",
-      "sha256": "51772902ba555774047a5c1e2f1770f5ef8f0ad2285377c9930c17da64a5507f",
+      "sha256": "c08d4b782958fcca3d72b4aa28a697fb862f7815b3c8b6a2d4ebfa336b993b2f",
       "classification": "protocol_or_documentation",
       "source_sha256": "51772902ba555774047a5c1e2f1770f5ef8f0ad2285377c9930c17da64a5507f",
-      "origin": "byte-identical baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": "docs/release-checklist.md",
@@ -142,32 +176,11 @@
       "origin": "reviewed release revision"
     },
     {
-      "path": "LICENSE",
-      "sha256": "06175bc5f0d57b621a14f060211d81e185ecc4041d7df47bf571d16e282ef36d",
-      "classification": "first_party_code_or_documentation",
-      "source_sha256": null,
-      "origin": "owner-directed post-transfer documentation and MIT licensing; review before public release"
-    },
-    {
-      "path": "MANIFEST.in",
-      "sha256": "5ba0921db39c373371ec6d4f5f84f567636fac542fafddab65592720387a7fd3",
-      "classification": "metadata_or_configuration",
-      "source_sha256": "f5b27c20fd560c0ea026d1b30c90e667d64912edb2712ed8f5a5c47c7e31e076",
-      "origin": "Maintained publication source updated without changing historical release tag"
-    },
-    {
       "path": "pyproject.toml",
       "sha256": "c69ccc084e014c31ee316950118386d5c58427a236ce998e3fc6fff82e91186c",
       "classification": "metadata_or_configuration",
       "source_sha256": "833169c7b8e03211ad51a72f347acd76d3f5fe6bc3681f53b13b257fc2bf9d95",
       "origin": "reviewed release change from baseline"
-    },
-    {
-      "path": "README.md",
-      "sha256": "0d44fd217d81deb12fb69728fef6af0eb188a1e59632e22bfbfe9766db3ad061",
-      "classification": "protocol_or_documentation",
-      "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
-      "origin": "Reviewed concise front-page research scope; full methodology and blocked-account records retained unchanged"
     },
     {
       "path": "release/allowlist.json",
@@ -222,13 +235,6 @@
       "sha256": "8d5a5d6abe24a20c4f16a016f6dd8efb5f7129825c80a1899dd5eeb2055181f1",
       "classification": "ci_or_verification",
       "origin": "new candidate-specific reviewed file"
-    },
-    {
-      "path": "SECURITY.md",
-      "sha256": "b6b84079e2962f483ea5a1572367cf2915be0337091a53b15ecf9b047afb70d2",
-      "classification": "protocol_or_documentation",
-      "source_sha256": "f9c68f68f6573cdf2ae076aabf499896043c70df0852dd4d5adc9d5bf9407dc7",
-      "origin": "reviewed release change from baseline"
     },
     {
       "path": "tests_research/quality_fixtures.py",
@@ -307,10 +313,10 @@
     },
     {
       "path": "tests_research/test_ingestion.py",
-      "sha256": "ab31c3a1995092e1792cdc9916550601dc7a899feb0fa4f1f7f28607f825122f",
+      "sha256": "a181972d78ebdd7ea679572e7bfc1d147d910e0c40ece00057af4fd3f20df9c9",
       "classification": "artificial_tests",
       "source_sha256": "ab31c3a1995092e1792cdc9916550601dc7a899feb0fa4f1f7f28607f825122f",
-      "origin": "byte-identical baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": "tests_research/test_market.py",
@@ -326,17 +332,17 @@
       "origin": "new candidate-specific reviewed file"
     },
     {
-      "path": "tests_research/test_recovery_pipeline.py",
-      "sha256": "2bc496d4574c981fc6548fd74c94c7a5bf1f0b6edbe9c4478622e7225a7cc7e7",
-      "classification": "artificial_tests",
-      "source_sha256": "2bc496d4574c981fc6548fd74c94c7a5bf1f0b6edbe9c4478622e7225a7cc7e7",
-      "origin": "byte-identical baseline"
-    },
-    {
       "path": "tests_research/test_recovery.py",
       "sha256": "970e71bcc4ee655d320c2241739e5027fb2e480a5abe0832698bbf892f03b5e4",
       "classification": "artificial_tests",
       "source_sha256": "970e71bcc4ee655d320c2241739e5027fb2e480a5abe0832698bbf892f03b5e4",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_recovery_pipeline.py",
+      "sha256": "2bc496d4574c981fc6548fd74c94c7a5bf1f0b6edbe9c4478622e7225a7cc7e7",
+      "classification": "artificial_tests",
+      "source_sha256": "2bc496d4574c981fc6548fd74c94c7a5bf1f0b6edbe9c4478622e7225a7cc7e7",
       "origin": "byte-identical baseline"
     },
     {
@@ -345,12 +351,6 @@
       "classification": "artificial_tests",
       "source_sha256": "2d1de0ba97edfc94212d95f2941e6afd3b81450b2eb15a1891496ef5b1980516",
       "origin": "byte-identical baseline"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "665d721f9f8947f70283c83e3bc6091e369a6736e69992cf9245d165ce859af0",
-      "classification": "protocol_or_documentation",
-      "origin": "reviewed release revision"
     },
     {
       "path": "trade_hub/__init__.py",
@@ -374,6 +374,12 @@
       "origin": "reviewed release change from baseline"
     },
     {
+      "path": "trade_hub/data/batches.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "435245fc9496f2f0f284e190ab7fd68083e5b2febbcd64162945b2ea46a1e901"
+    },
+    {
       "path": "trade_hub/data/corporate_actions.py",
       "sha256": "3db516f0cf973536cf2befdf098cd3788f1a8bad17fa5c99daf565945c013c96",
       "classification": "source",
@@ -382,10 +388,10 @@
     },
     {
       "path": "trade_hub/data/ingestion.py",
-      "sha256": "6bc7c8b328650601eb347fa661f76c944781d34d8977a512d3a8196fef0ac1e5",
+      "sha256": "7762d018bf8e931a887bf767c0737561a45cc2b45f4f972783035a4c3d7d5d87",
       "classification": "source",
       "source_sha256": "0748c013f020c9286c012ccb50ae1b48792eac9b488c8724baeaa831da53b2e7",
-      "origin": "reviewed release change from baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": "trade_hub/data/reconstructed.py",
@@ -395,17 +401,17 @@
       "origin": "reviewed release change from baseline"
     },
     {
-      "path": "trade_hub/data/recovery_audit.py",
-      "sha256": "2e83295b6532343cf4f512edc3bf930c12f2279a2b4737a620d70508ac09f084",
-      "classification": "source",
-      "source_sha256": "14d1528e587f5e84604a500f9e44cb474aaaf40563e65fed595d37197e744a77",
-      "origin": "reviewed release change from baseline"
-    },
-    {
       "path": "trade_hub/data/recovery.py",
       "sha256": "1b6fde6513343af3e87a1e60642f00421cfb38025cc1acffe8af785548ce92c5",
       "classification": "source",
       "source_sha256": "360f80b50f5ce863c6fe4d75a93278449df5937392bffc8b40904fbf6839f773",
+      "origin": "reviewed release change from baseline"
+    },
+    {
+      "path": "trade_hub/data/recovery_audit.py",
+      "sha256": "2e83295b6532343cf4f512edc3bf930c12f2279a2b4737a620d70508ac09f084",
+      "classification": "source",
+      "source_sha256": "14d1528e587f5e84604a500f9e44cb474aaaf40563e65fed595d37197e744a77",
       "origin": "reviewed release change from baseline"
     },
     {
