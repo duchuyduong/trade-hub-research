@@ -373,7 +373,7 @@
     },
     {
       "path": "tests_research/test_ingestion.py",
-      "sha256": "a181972d78ebdd7ea679572e7bfc1d147d910e0c40ece00057af4fd3f20df9c9",
+      "sha256": "bd8e4d8256c466f1a2e52a7a358d38c8b36e122af7f6b447f4e8879aca716869",
       "classification": "artificial_tests",
       "source_sha256": "ab31c3a1995092e1792cdc9916550601dc7a899feb0fa4f1f7f28607f825122f",
       "origin": "first-party platform revision"
@@ -449,7 +449,7 @@
       "path": "trade_hub/data/batches.py",
       "classification": "source",
       "origin": "first-party platform revision",
-      "sha256": "435245fc9496f2f0f284e190ab7fd68083e5b2febbcd64162945b2ea46a1e901"
+      "sha256": "60c70ed3b0e689b1e918fbf355c41d6c2a2a26e25863897e6ca3b5739b55219e"
     },
     {
       "path": "trade_hub/data/corporate_actions.py",
@@ -460,7 +460,7 @@
     },
     {
       "path": "trade_hub/data/ingestion.py",
-      "sha256": "7762d018bf8e931a887bf767c0737561a45cc2b45f4f972783035a4c3d7d5d87",
+      "sha256": "9b972d735c36198b58fc9d3c5246ffdba630be16872306d879471036c7133400",
       "classification": "source",
       "source_sha256": "0748c013f020c9286c012ccb50ae1b48792eac9b488c8724baeaa831da53b2e7",
       "origin": "first-party platform revision"

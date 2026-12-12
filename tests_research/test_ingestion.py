@@ -265,3 +265,42 @@ def test_scheduled_restart_and_calendar_export(tmp_path):
         export_sessions(store, daily, stamp(1), [date(2024, 1, 1)], out)
     with pytest.raises(ValueError):
         export_sessions(store, daily, stamp(1), [], out)
+
+
+def test_empty_calendar_intersection_retains_schema_and_reports_all_gaps(tmp_path):
+    from datetime import date
+
+    import pyarrow.parquet as pq
+
+    from trade_hub.data.batches import export_sessions
+
+    r = Request("TIME_SERIES_DAILY_ADJUSTED", "A")
+    store = SnapshotStore(tmp_path / "snap.db")
+    store.write(
+        [
+            Snapshot(
+                r,
+                stamp(2),
+                json.dumps(
+                    {"Time Series (Daily)": {"2024-01-01": bar_fields()}}
+                ).encode(),
+            )
+        ]
+    )
+    export_sessions(store, r, stamp(3), [date(2024, 1, 1)], tmp_path / "full")
+    gap = [date(2024, 1, 2)]
+    assert export_sessions(store, r, stamp(3), gap, tmp_path / "empty") == gap
+    empty = pq.read_table(tmp_path / "empty/bars.parquet")
+    assert empty.num_rows == 0
+    assert empty.schema == pq.read_schema(tmp_path / "full/bars.parquet")
+    assert len(empty.schema) == 9
+    assert json.loads((tmp_path / "empty/manifest.json").read_text())["missing"] == [
+        "2024-01-02"
+    ]
+
+
+def test_duplicate_session_keys_never_silently_overwrite():
+    row = json.dumps(bar_fields())
+    data = '{"Time Series (Daily)":{"2024-01-01":' + row + ',"2024-01-01":' + row + "}}"
+    with pytest.raises(ProviderError, match="malformed"):
+        Snapshot(Request("TIME_SERIES_DAILY_ADJUSTED", "A"), stamp(2), data.encode())

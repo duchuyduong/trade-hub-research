@@ -153,12 +153,20 @@ async def default_transport(parameters: dict[str, str], timeout: float) -> bytes
         raise RetryableError("provider transport unavailable") from None
 
 
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject duplicate dates or fields before JSON decoding can discard evidence."""
+    values = dict(pairs)
+    if len(values) != len(pairs):
+        raise ValueError("duplicate response field")
+    return values
+
+
 def validate_payload(request: Request, payload: bytes) -> None:
     """Reject provider error bodies, malformed responses and empty datasets."""
     try:
         decoded = payload.decode("utf-8-sig")
         if decoded.lstrip().startswith("{"):
-            data: Any = json.loads(decoded)
+            data: Any = json.loads(decoded, object_pairs_hook=_unique_object)
             if not isinstance(data, dict):
                 raise ValueError
             if "Note" in data:
