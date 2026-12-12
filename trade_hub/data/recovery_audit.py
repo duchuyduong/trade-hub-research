@@ -49,6 +49,7 @@ def local_connection(output: Path) -> Any:
 
 
 def session_calendar(first: str, last: str) -> pd.DataFrame:
+    """Number XNYS sessions inclusively so ordinal gaps identify missing bars."""
     calendar = xcals.get_calendar(
         "XNYS",
         start=pd.Timestamp(first) - pd.Timedelta(days=14),
@@ -322,6 +323,7 @@ def audit_prices(
 
 
 def main() -> None:
+    """Audit a private snapshot without contacting the source database."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

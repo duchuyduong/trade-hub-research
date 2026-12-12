@@ -35,7 +35,10 @@ def project_simplex(values: Array) -> Array:
 
 
 def minimum_variance(returns: pd.DataFrame) -> pd.Series:
-    """Solve a long-only, fully invested shrinkage minimum-variance problem."""
+    """Return simplex weights indexed by asset for daily decimal returns.
+
+    Scaling by the largest eigenvalue sets the gradient step for half-variance.
+    Stop below 1e-10 maximum weight change or raise after 20,000 iterations."""
     cov = shrunk_covariance(returns)
     cov /= np.linalg.eigvalsh(cov)[-1]
     w = np.full(len(cov), 1 / len(cov))
@@ -51,7 +54,9 @@ def equal_risk_contribution(returns: pd.DataFrame) -> pd.Series:
     """Long-only equal risk budgets via cyclic coordinate minimisation.
 
     Solve 0.5*x'C*x - sum(b_i*log(x_i)); normalise the positive solution.
-    The covariance regularisation is the same as for minimum variance.
+    Choose the algebraically equivalent quadratic root that avoids cancellation.
+    Require maximum fractional budget error below 1e-9 within 5,000 sweeps.
+    Return unit-sum asset weights or raise RuntimeError on exhaustion.
     """
     cov = shrunk_covariance(returns)
     cov /= np.linalg.eigvalsh(cov)[-1]

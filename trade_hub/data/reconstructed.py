@@ -87,6 +87,7 @@ def reconstruct_dataset(audit: Path, output: Path) -> None:
 
 
 def main() -> None:
+    """Reconstruct segmented wealth from a completed local audit."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

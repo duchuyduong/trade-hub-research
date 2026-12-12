@@ -247,6 +247,7 @@ def build_reference_baskets(audit: Path, references: Path, output: Path) -> None
 
 
 def main() -> None:
+    """Select the frozen cohort or construct the requested complete panels."""
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)

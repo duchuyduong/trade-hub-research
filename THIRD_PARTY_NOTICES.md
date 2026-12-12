@@ -2,7 +2,12 @@
 
 No third-party source tree, dependency wheel, tool binary, market dataset or academic PDF is bundled in this repository. Dependencies are installed separately from the exact hash lock. Their licences remain their respective owners' licences. The project's MIT License covers first-party code and documentation only, not upstream dependencies, datasets or copied binaries.
 
-The [machine-readable inventory](release/dependency-licenses.json) records 82 locked installed distributions, their available licence metadata, project references and hashes of notice/licence files. Eighty installed distributions provided such files. `packageurl-python` and `pyluach` supplied MIT metadata/classifiers but no installed notice file was found; exact upstream notice provenance remains a distribution-review item. Metadata is evidence, not a legal determination or full cross-platform binary review.
+The [machine-readable inventory](release/dependency-licenses.json) records 82 locked installed distributions, their available licence metadata, project references and hashes of notice/licence files. Eighty installed distributions provided such files. For the two wheels without installed notices, the source archives were independently matched to the lock by SHA-256. The inventory records each archive and its embedded notice digest.
+
+- [packageurl-python 0.17.6](https://pypi.org/project/packageurl-python/0.17.6/#files) includes `mit.LICENSE`, MIT, Copyright (c) the purl authors.
+- [pyluach 2.3.0](https://pypi.org/project/pyluach/2.3.0/#files) includes `license.txt`, MIT, Copyright (c) 2014 Meir S. List.
+
+This distribution references the packages by name and hash only. It contains no copies or substantial portions of either package requiring their permission notices. Anyone shipping copies must preserve the relevant upstream copyright and permission notices and review the actual artifacts. Installation alone gives no blanket binary redistribution clearance. Metadata is evidence, not a legal determination or full cross-platform binary review.
 
 | Component | Evidence / requirement to review |
 |---|---|

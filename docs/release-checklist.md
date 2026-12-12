@@ -1,17 +1,21 @@
-# Private release-candidate acceptance
+# Source release gates for 0.4.0rc1
 
-This is the gate template, not a claim that unchecked work has passed. The delivered private evidence records actual completion at the exact new commit, including remote CI observed after creation. Public/research gates remain independent.
+## Reviewed scope
 
-## Software and transfer evidence
+- [x] Owner attestation, historical [review](release/pr6-review.md) and first-party [MIT text](../LICENSE) reviewed. External obligations remain subject to disclosure.
+- [x] Both missing installed notices traced to locked source archives in the [inventory](../release/dependency-licenses.json). No third-party software bundled.
+- [x] Private transfer established one fresh root. Original objects, data, numerical reports and binaries excluded.
+- [x] Owner authorised a public source prerelease after verification. No branch deletion, collaborator change or empirical redistribution approved.
 
-- [ ] Independent PR #6 findings reviewed and candidate fixes verified.
-- [ ] Owner authorship attestation recorded; unknown external/employer obligations disclosed.
-- [ ] Exact per-file private transfer allowlist approved; original tracked tree and refs unchanged.
-- [ ] New root/history created without clone, original parent, alternates or original refs.
-- [ ] Entire new history scanned by project checks and independent redacted Gitleaks; package contents checked against scope.
-- [ ] Full supported Python suites, unchanged coverage gate, lint/format/type/security/advisory/package checks pass.
-- [ ] Artificial experiments and permitted private reproductions checked, preserving all failures/negative findings and used-holdout integrity.
-- [ ] Actual new-repository CI logs verified; remote visibility private, no collaborator/public/release changes inferred.
+## Checks repeated at publication
+
+Match the tag target to the successful main commit in [Actions](https://github.com/duchuyduong/trade-hub-research/actions/workflows/research.yml). Record the immutable commit, run, inventory digest and results in the release evidence. A checklist in the commit cannot attest to its own subsequent CI.
+
+1. Verify the [allowlist](../release/allowlist.json) across every commit, root count, object integrity and absence of original history. Run both publication scans and redacted Gitleaks across all refs.
+2. Check Python 3.11–3.13 suites, 84% combined coverage floor, static and dependency checks, installed wheel identity, source archive and artificial experiments.
+3. Inspect remote metadata, logs and artifacts. Withhold publication on any unapproved payload or unresolved finding in this repository. Verify anonymous access before publishing an annotated prerelease.
+
+The original private credential exposure remains unresolved and outside this distribution. The owner deferred remediation. Never transfer the credential or infer rotation from a clean scan.
 
 ## Research gates that remain blocked
 
@@ -21,13 +25,3 @@ This is the gate template, not a claim that unchecked work has passed. The deliv
 - [ ] Independently reserved confirmation dataset/protocol before any new outcome inspection.
 
 All 126 primary accounts remain blocked. The survivor-conditioned six-stock sensitivity and industry experiment are separate exploratory evidence; negative findings remain unchanged. Software acceptance cannot check these research boxes.
-
-## Owner-only release decisions
-
-- [x] Owner selected MIT for first-party code and documentation (12 December 2026).
-- [ ] Review the proposed LICENSE copyright holder and text for final distribution; verify ownership obligations.
-- [ ] Approve any data, numerical aggregates, figures or binary/environment redistribution and applicable third-party notices.
-- [ ] Resolve original-history credential remediation and external copies separately; no rotation or rewrite is performed.
-- [ ] Approve any collaborators, visibility change, public presentation/release or later merge/branch deletion.
-
-A private clean-history candidate is not a public release and does not cleanse or modify the original repository.

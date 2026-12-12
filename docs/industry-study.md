@@ -17,7 +17,7 @@ The fixed-panel return strategy assumes close-to-next-close trading of a hypothe
 
 Sources: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html and https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_12_ind_port.html. FIP: Da, Gurun and Warachka (2014), https://doi.org/10.1093/rfs/hhu003. Net operating assets: Hirshleifer, Hou, Teoh and Zhang (2004), https://doi.org/10.1016/j.jacceco.2004.10.002. Methodological choices and proxies are described explicitly; no exact replication claimed.
 
-The executed 2026-12-10 study, all aggregate diagnostics and limitations are recorded in [the empirical research record](release/research-status.md).
+The 2026-12-10 study is summarised without numerical outputs in [the empirical research record](release/research-status.md).
 
 ## Exploratory dependence diagnostics
 

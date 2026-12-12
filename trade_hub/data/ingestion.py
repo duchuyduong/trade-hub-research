@@ -83,6 +83,7 @@ class Request:
         return f"{self.endpoint}:{self.state if self.endpoint == 'LISTING_STATUS' else self.symbol}"
 
     def parameters(self) -> dict[str, str]:
+        """Return endpoint arguments without credentials for transport assembly."""
         params: dict[str, str] = {"function": self.endpoint}
         if self.endpoint == "LISTING_STATUS":
             params["state"] = self.state
@@ -110,6 +111,7 @@ class Snapshot:
 
     @property
     def digest(self) -> str:
+        """Return the SHA-256 hex digest of the original response bytes."""
         return hashlib.sha256(self.payload).hexdigest()
 
 
@@ -295,6 +297,7 @@ class Provider:
             self._next = time.monotonic() + self._interval
 
     async def fetch(self, request: Request) -> Snapshot:
+        """Pace each attempt and retry only transient failures within the attempt limit."""
         for attempt in range(self._attempts):
             try:
                 async with self._sem:

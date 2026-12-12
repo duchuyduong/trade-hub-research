@@ -224,6 +224,7 @@ def run_suite(
 
 
 def main() -> None:
+    """Run the fixed-panel suite with artificial or explicitly supplied prices."""
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--prices", type=Path, help="wide adjusted-close CSV")

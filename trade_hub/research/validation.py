@@ -22,7 +22,9 @@ def paired_block_bootstrap(
 ) -> dict[str, float]:
     """Circular paired block bootstrap of arithmetic annualised mean excess return.
 
-    Resample aligned differences, preserving within-block dependence. The
+    Resample aligned daily decimal differences in circular session blocks.
+    Truncate the final block to preserve sample length. Report the annual
+    arithmetic spread and its 2.5 and 97.5 percentile endpoints. The
     one-sided p-value uses centered differences under a zero-mean null. These
     are exploratory approximations, not evidence of executable alpha.
     """
