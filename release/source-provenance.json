@@ -49,13 +49,6 @@
       "reason": "maintained source/test/configuration/protocol/documentation; content approval pending"
     },
     {
-      "path": "AGENTS.md",
-      "source_sha256": "0711ae4a603668e747a8c4695ad36dc9b4d90f306e784fb01160c353a8d51cbf",
-      "source_bytes": 2403,
-      "decision": "proposed_include",
-      "reason": "maintained source/test/configuration/protocol/documentation; content approval pending"
-    },
-    {
       "path": "CONTRIBUTING.md",
       "source_sha256": "164d5d7e17f9bd608f9781f77e020b8f70e611f4c440ceb622719aead117ad4a",
       "source_bytes": 2748,
@@ -549,5 +542,6 @@
   "frozen_protocols": {
     "docs/historical-equity-protocol.md": "e538d6e281cf98cceb54049f1835ebf578f79d585fa805bf2d2505ee833f9b1b",
     "docs/historical-equity-amendment.md": "7fc2556bfc9d30d7c956d2b2d28b1db6918e17df3fc20b5a137cb7349751a899"
-  }
+  },
+  "source_inventory_scope": "Current-branch summary of original source-path decisions after retiring an internal maintainer-only file. The complete initial transfer inventory is preserved in the published v0.4.0rc1 tag and prior Git history; this maintenance does not rewrite past evidence."
 }

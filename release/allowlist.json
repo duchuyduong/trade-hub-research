@@ -27,13 +27,6 @@
       "origin": "byte-identical baseline"
     },
     {
-      "path": "AGENTS.md",
-      "sha256": "8974883bc734745910304a1df982bbd572301726573372bc4e07dda52ef32d6a",
-      "classification": "protocol_or_documentation",
-      "source_sha256": "0711ae4a603668e747a8c4695ad36dc9b4d90f306e784fb01160c353a8d51cbf",
-      "origin": "reviewed release change from baseline"
-    },
-    {
       "path": "constraints.txt",
       "sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
       "classification": "metadata_or_configuration",
@@ -42,10 +35,10 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "55d363ea533fed84d8328d34263e447138f81725957a5b3b4191662d35460eaf",
+      "sha256": "9fd8fae4430dea534bcaaa6b7e5efa26274a3f514daf42fc6bfe3931bb6b658e",
       "classification": "protocol_or_documentation",
       "source_sha256": "164d5d7e17f9bd608f9781f77e020b8f70e611f4c440ceb622719aead117ad4a",
-      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
+      "origin": "Maintained publication source updated without changing historical release tag"
     },
     {
       "path": "docs/data-migration.md",
@@ -157,10 +150,10 @@
     },
     {
       "path": "MANIFEST.in",
-      "sha256": "c2ee1221b4637bd2d6e312bfcde9635e9376d75c1edec078fda9d80cdb6a59ad",
+      "sha256": "5ba0921db39c373371ec6d4f5f84f567636fac542fafddab65592720387a7fd3",
       "classification": "metadata_or_configuration",
       "source_sha256": "f5b27c20fd560c0ea026d1b30c90e667d64912edb2712ed8f5a5c47c7e31e076",
-      "origin": "reviewed release change from baseline"
+      "origin": "Maintained publication source updated without changing historical release tag"
     },
     {
       "path": "pyproject.toml",
@@ -199,9 +192,9 @@
     },
     {
       "path": "release/source-provenance.json",
-      "sha256": "1b8ebc32869349e27719f18349680972ca1754e2e55b2375598d334855d5ae69",
+      "sha256": "f5e7dead99b78ca88aa4da40cf377a72ffac1cb4ea1efa2689e20cc5833aa6aa",
       "classification": "metadata_or_configuration",
-      "origin": "reviewer-facing post-transfer update; original source identity preserved where available",
+      "origin": "Maintained publication source updated without changing historical release tag",
       "rights_scope": "metadata, hashes or blocked-experiment registry only; no source market observations or empirical performance arrays"
     },
     {
