@@ -63,9 +63,9 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "665d721f9f8947f70283c83e3bc6091e369a6736e69992cf9245d165ce859af0",
+      "sha256": "76f372b0bc648d487c3ab87e2e1ed935716641c29947592325c022457b9e587b",
       "classification": "protocol_or_documentation",
-      "origin": "reviewed release revision"
+      "origin": "first-party platform revision"
     },
     {
       "path": "constraints.txt",
@@ -73,6 +73,12 @@
       "classification": "metadata_or_configuration",
       "source_sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
       "origin": "byte-identical baseline"
+    },
+    {
+      "path": "docs/backtrader.md",
+      "classification": "protocol_or_documentation",
+      "origin": "first-party platform revision",
+      "sha256": "6b46a1051cf1b2a71fb592037dc47527b4b846abd5a55692b3fe56487bb695ba"
     },
     {
       "path": "docs/broker.md",
@@ -194,6 +200,18 @@
       "origin": "reviewed release revision"
     },
     {
+      "path": "interop/check_comparison.py",
+      "classification": "ci_or_verification",
+      "origin": "first-party platform revision",
+      "sha256": "6a9d780f5940ab523b42da5c9c1dd20c3c89eeada2d9e4bc43e0bf73e608070e"
+    },
+    {
+      "path": "interop/run_comparison.py",
+      "classification": "ci_or_verification",
+      "origin": "first-party platform revision",
+      "sha256": "4153dab9feb638a33d8bb857805a004adf82248f37882f2c64897bb9ff1bb10e"
+    },
+    {
       "path": "pyproject.toml",
       "sha256": "d14e50b6bc5d9ea50dd389f5dc3ba225fb4e177dc3908bf0dcf2451904cde667",
       "classification": "metadata_or_configuration",
@@ -216,9 +234,9 @@
     },
     {
       "path": "release/dependency-licenses.json",
-      "sha256": "bbe4ecc30bcccff0cbb9567e655817e7561c64aabc2dafb5ad012acc9deca6cb",
+      "sha256": "41f1f41809f6217181db2b7324ec25854637b90d57de835d48da9dd3c6b62aa4",
       "classification": "metadata_or_configuration",
-      "origin": "reviewed release revision",
+      "origin": "first-party platform revision",
       "rights_scope": "metadata, hashes or blocked-experiment registry only; no source market observations or empirical performance arrays"
     },
     {
@@ -286,6 +304,12 @@
       "classification": "artificial_tests",
       "source_sha256": "a1acfe4ec1c2f064ae0e960765686f940abd5d9736b978841a1b18e6a5ec6b42",
       "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_comparison.py",
+      "classification": "artificial_tests",
+      "origin": "first-party platform revision",
+      "sha256": "a5e0f8e3eb976fbbcd5ebbe80abbb56b6751bd418f29f336beceb6a438a39385"
     },
     {
       "path": "tests_research/test_engine.py",
@@ -600,6 +624,12 @@
       "classification": "source",
       "origin": "first-party platform revision",
       "sha256": "cc68446fe220434607b5c82c6d0e91c8087b6f8986955ef6441f9a32c01e8d80"
+    },
+    {
+      "path": "trade_hub/trading/comparison.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "001ade56b21909ae5ee88398b55824d19bae03a4d47b796b1d90dba781108b45"
     },
     {
       "path": "trade_hub/trading/contracts.py",
