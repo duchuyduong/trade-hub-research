@@ -164,10 +164,10 @@
     },
     {
       "path": "README.md",
-      "sha256": "651ef1fbe2901d9c4027f913b0d8834e81efb1f3471c94fd07e9fe641db62b04",
+      "sha256": "0d44fd217d81deb12fb69728fef6af0eb188a1e59632e22bfbfe9766db3ad061",
       "classification": "protocol_or_documentation",
       "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
-      "origin": "reviewed release change from baseline"
+      "origin": "Reviewed concise front-page research scope; full methodology and blocked-account records retained unchanged"
     },
     {
       "path": "release/allowlist.json",
