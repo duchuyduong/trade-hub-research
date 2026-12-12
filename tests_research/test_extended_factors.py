@@ -201,9 +201,7 @@ def test_complete_frozen_runner_and_no_selection(tmp_path: Path, monkeypatch):
     write_experiment(
         study, factors, response, hashlib.sha256(three.read_bytes()).hexdigest()
     )
-    monkeypatch.setattr(
-        extension, "load_controls", lambda _three, _five, _mom: factors
-    )
+    monkeypatch.setattr(extension, "load_controls", lambda _three, _five, _mom: factors)
     output = tmp_path / "post-hoc"
     run_attribution(study, three, five, mom, output)
     report = pd.read_csv(output / "factor_attribution.csv")

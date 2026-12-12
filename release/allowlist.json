@@ -345,7 +345,7 @@
     },
     {
       "path": "tests_research/test_extended_factors.py",
-      "sha256": "f6e4a9bda0477e0c0cba590c8b88a5bb52fc5299c90807547a12686cf0af1d9a",
+      "sha256": "c9e0eff647a7cd6d69b7446fc7b6486316309d355b4a4e2284c9b06d6589aa81",
       "classification": "artificial_tests",
       "source_sha256": "c46109674451b1c5c9f2d816497c02ad68278ac7254f3d89e568f442ed18b3ec",
       "origin": "source-separated FF3 scientific-validity correction and independent tests"
