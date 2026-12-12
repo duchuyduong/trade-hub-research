@@ -20,7 +20,14 @@ from .validation import holm_adjust, paired_block_bootstrap, walk_forward
 
 
 def strategies() -> tuple[Strategy, ...]:
-    """Predeclared hypotheses; do not select parameters from holdout returns."""
+    """Return all 14 predeclared fixed-panel price/benchmark specifications.
+
+    Research defaults come from ``Strategy``. Reversal uses a five-session
+    window and interval; trend and covariance strategies use their declared
+    shorter formation windows. See docs/strategy-reference.md for a complete
+    mapping to equations, allocations and methodological limitations.
+    Never choose these parameters using the final evaluation segment.
+    """
     return (
         Strategy("buy_hold"),
         Strategy("momentum"),

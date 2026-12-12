@@ -12,7 +12,7 @@
     ],
     "owner_statement": "All three are mine; no external contributions or copied material known",
     "interpretation": "Owner attestation corroborates Git authorship evidence; not an independent legal determination or a licence grant.",
-    "project_license": "Not selected; owner decision remains required."
+    "project_license": "MIT selected by repository owner on 2026-12-12 for first-party code; public release remains subject to review."
   },
   "overlap_review": {
     "scope": "Exact five-line nontrivial source overlap against preserved original heads; no credential/source values printed; absence of matches is not legal proof of originality.",

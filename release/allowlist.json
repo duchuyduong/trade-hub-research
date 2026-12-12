@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Proposed private source/protocol/metadata-only transfer; no public licence or dataset/output distribution grant",
+  "scope": "Owner-selected MIT first-party source and reviewer documentation; still a private, reviewed allowlist with no raw data or public visibility approval.",
   "authority": "Requires explicit owner approval recorded separately; this inventory does not self-approve rights.",
   "source_commit": "4284b65692094bf7d23737027afc4a8475492c04",
   "self_binding": "This file lists itself with null SHA-256; its bytes are bound by the external approval digest and final Git commit.",
@@ -28,44 +28,10 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "225e9be4a459b5f35cc068845652ba8ffae55382b490aad6f404565c16213c61",
+      "sha256": "da39cd80e045977aef6f2e0d2a37e1092358234a33dbd9297f3d812200b89514",
       "classification": "protocol_or_documentation",
       "source_sha256": "0711ae4a603668e747a8c4695ad36dc9b4d90f306e784fb01160c353a8d51cbf",
-      "origin": "reviewed candidate change from baseline"
-    },
-    {
-      "path": "CONTRIBUTING.md",
-      "sha256": "36823e642b54b33bc10896bfd8a8ee258f86784fbfe4c6f1ab1fa3bd1b4b7140",
-      "classification": "protocol_or_documentation",
-      "source_sha256": "164d5d7e17f9bd608f9781f77e020b8f70e611f4c440ceb622719aead117ad4a",
-      "origin": "reviewed candidate change from baseline"
-    },
-    {
-      "path": "MANIFEST.in",
-      "sha256": "11a1a744f4c0a2e3433df52a718f47e03878dc82dee5b2899ba1652ec39b0987",
-      "classification": "metadata_or_configuration",
-      "source_sha256": "f5b27c20fd560c0ea026d1b30c90e667d64912edb2712ed8f5a5c47c7e31e076",
-      "origin": "reviewed candidate change from baseline"
-    },
-    {
-      "path": "README.md",
-      "sha256": "127557757a06655aa6e38fb145bba71c81dac605c080821089fa76277c3b3d87",
-      "classification": "protocol_or_documentation",
-      "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
-      "origin": "reviewed candidate change from baseline"
-    },
-    {
-      "path": "SECURITY.md",
-      "sha256": "c465d7401dc718fc90da4267876ee4ca866d5f7796bc7bad6be6b3615f90444f",
-      "classification": "protocol_or_documentation",
-      "source_sha256": "f9c68f68f6573cdf2ae076aabf499896043c70df0852dd4d5adc9d5bf9407dc7",
-      "origin": "reviewed candidate change from baseline"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "8671792f8c02352524b713ee52bc3ba131ac69cb7d0295200f0d3391021fc43f",
-      "classification": "protocol_or_documentation",
-      "origin": "new candidate-specific reviewed file"
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
     },
     {
       "path": "constraints.txt",
@@ -73,6 +39,13 @@
       "classification": "metadata_or_configuration",
       "source_sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
       "origin": "byte-identical baseline"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "55d363ea533fed84d8328d34263e447138f81725957a5b3b4191662d35460eaf",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "164d5d7e17f9bd608f9781f77e020b8f70e611f4c440ceb622719aead117ad4a",
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
     },
     {
       "path": "docs/data-migration.md",
@@ -104,10 +77,10 @@
     },
     {
       "path": "docs/licensing.md",
-      "sha256": "01f0103a994a09412a99acc5d55e52bab7fbee6932dc3945f2847ebf67a67a57",
+      "sha256": "2a9abd798b45cc15801c888ddce073f1a689e8a1e085b676c2c23a3e4e686de9",
       "classification": "protocol_or_documentation",
       "source_sha256": "dade7a3032d7d05736622b0057e515550e6947b3a02307c0e9c108be45453927",
-      "origin": "reviewed candidate change from baseline"
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
     },
     {
       "path": "docs/lifecycle.md",
@@ -132,10 +105,10 @@
     },
     {
       "path": "docs/release-checklist.md",
-      "sha256": "6a3710f6a412a72b865005c4452d8bbf1136d4ab1633f459d257beaf50ac8def",
+      "sha256": "cdbec56f33d6a890e6d2e06b148ca58df6bbd04df9f9b9fcb1d6f412d298f6c2",
       "classification": "protocol_or_documentation",
       "source_sha256": "ec0a40f2798221397e1ec7a5a669a4496f5667607b831ba807da249435c5e686",
-      "origin": "reviewed candidate change from baseline"
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
     },
     {
       "path": "docs/release/pr6-review.md",
@@ -151,9 +124,9 @@
     },
     {
       "path": "docs/release/transfer.md",
-      "sha256": "e725abb6649536359c9c04ad326decf7cdf948bfddd8a629ddba5273bd231e4c",
+      "sha256": "387d81c9560a71963e34cb90db4aef0d02d736c82ad6056f2da7ea15fc0a8c5b",
       "classification": "protocol_or_documentation",
-      "origin": "new candidate-specific reviewed file"
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
     },
     {
       "path": "docs/release/verification.md",
@@ -169,11 +142,39 @@
       "origin": "reviewed candidate change from baseline"
     },
     {
+      "path": "docs/strategy-reference.md",
+      "sha256": "64b38514315d28e9d1fbbad6542292ff696b8d13f25e7374033630dad63939be",
+      "classification": "first_party_code_or_documentation",
+      "source_sha256": null,
+      "origin": "owner-directed post-transfer documentation and MIT licensing; review before public release"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "06175bc5f0d57b621a14f060211d81e185ecc4041d7df47bf571d16e282ef36d",
+      "classification": "first_party_code_or_documentation",
+      "source_sha256": null,
+      "origin": "owner-directed post-transfer documentation and MIT licensing; review before public release"
+    },
+    {
+      "path": "MANIFEST.in",
+      "sha256": "bf045e5ac766512fc5371da97316447ad01ece4bce23e3c83e97c401b7494df2",
+      "classification": "metadata_or_configuration",
+      "source_sha256": "f5b27c20fd560c0ea026d1b30c90e667d64912edb2712ed8f5a5c47c7e31e076",
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
+    },
+    {
       "path": "pyproject.toml",
-      "sha256": "44c1e470a8fb3e8ee211dd768f14fe8b681e9fbb3d7253fb4535485332751e97",
+      "sha256": "6e9372465b3698bbe89c199e0015a8b81315af047be9d8fc807ae928c0644a3b",
       "classification": "metadata_or_configuration",
       "source_sha256": "833169c7b8e03211ad51a72f347acd76d3f5fe6bc3681f53b13b257fc2bf9d95",
-      "origin": "reviewed candidate change from baseline"
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
+    },
+    {
+      "path": "README.md",
+      "sha256": "08d76540553093cae505edf64e9ed84ed885a80be00daeff513844eb979017eb",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
     },
     {
       "path": "release/allowlist.json",
@@ -198,9 +199,9 @@
     },
     {
       "path": "release/source-provenance.json",
-      "sha256": "0923e418e2ed97e27fdc8ba1ee382e4310af7bea934387dcc638683b80074bc5",
+      "sha256": "1b8ebc32869349e27719f18349680972ca1754e2e55b2375598d334855d5ae69",
       "classification": "metadata_or_configuration",
-      "origin": "new candidate-specific reviewed file",
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available",
       "rights_scope": "metadata, hashes or blocked-experiment registry only; no source market observations or empirical performance arrays"
     },
     {
@@ -228,6 +229,13 @@
       "sha256": "8d5a5d6abe24a20c4f16a016f6dd8efb5f7129825c80a1899dd5eeb2055181f1",
       "classification": "ci_or_verification",
       "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "c465d7401dc718fc90da4267876ee4ca866d5f7796bc7bad6be6b3615f90444f",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "f9c68f68f6573cdf2ae076aabf499896043c70df0852dd4d5adc9d5bf9407dc7",
+      "origin": "reviewed candidate change from baseline"
     },
     {
       "path": "tests_research/quality_fixtures.py",
@@ -325,17 +333,17 @@
       "origin": "new candidate-specific reviewed file"
     },
     {
-      "path": "tests_research/test_recovery.py",
-      "sha256": "970e71bcc4ee655d320c2241739e5027fb2e480a5abe0832698bbf892f03b5e4",
-      "classification": "artificial_tests",
-      "source_sha256": "970e71bcc4ee655d320c2241739e5027fb2e480a5abe0832698bbf892f03b5e4",
-      "origin": "byte-identical baseline"
-    },
-    {
       "path": "tests_research/test_recovery_pipeline.py",
       "sha256": "2bc496d4574c981fc6548fd74c94c7a5bf1f0b6edbe9c4478622e7225a7cc7e7",
       "classification": "artificial_tests",
       "source_sha256": "2bc496d4574c981fc6548fd74c94c7a5bf1f0b6edbe9c4478622e7225a7cc7e7",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "tests_research/test_recovery.py",
+      "sha256": "970e71bcc4ee655d320c2241739e5027fb2e480a5abe0832698bbf892f03b5e4",
+      "classification": "artificial_tests",
+      "source_sha256": "970e71bcc4ee655d320c2241739e5027fb2e480a5abe0832698bbf892f03b5e4",
       "origin": "byte-identical baseline"
     },
     {
@@ -344,6 +352,12 @@
       "classification": "artificial_tests",
       "source_sha256": "2d1de0ba97edfc94212d95f2941e6afd3b81450b2eb15a1891496ef5b1980516",
       "origin": "byte-identical baseline"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "e9e3fd0d72225a71f5b75ff892faabd6452d2c9186d8096838bd8311fd23d52d",
+      "classification": "protocol_or_documentation",
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
     },
     {
       "path": "trade_hub/__init__.py",
@@ -388,17 +402,17 @@
       "origin": "byte-identical baseline"
     },
     {
-      "path": "trade_hub/data/recovery.py",
-      "sha256": "360f80b50f5ce863c6fe4d75a93278449df5937392bffc8b40904fbf6839f773",
-      "classification": "source",
-      "source_sha256": "360f80b50f5ce863c6fe4d75a93278449df5937392bffc8b40904fbf6839f773",
-      "origin": "byte-identical baseline"
-    },
-    {
       "path": "trade_hub/data/recovery_audit.py",
       "sha256": "14d1528e587f5e84604a500f9e44cb474aaaf40563e65fed595d37197e744a77",
       "classification": "source",
       "source_sha256": "14d1528e587f5e84604a500f9e44cb474aaaf40563e65fed595d37197e744a77",
+      "origin": "byte-identical baseline"
+    },
+    {
+      "path": "trade_hub/data/recovery.py",
+      "sha256": "360f80b50f5ce863c6fe4d75a93278449df5937392bffc8b40904fbf6839f773",
+      "classification": "source",
+      "source_sha256": "360f80b50f5ce863c6fe4d75a93278449df5937392bffc8b40904fbf6839f773",
       "origin": "byte-identical baseline"
     },
     {
@@ -410,10 +424,10 @@
     },
     {
       "path": "trade_hub/research/__main__.py",
-      "sha256": "cf69826745d851356581efd62feb89141afa6b667420db824f92107279239726",
+      "sha256": "6ed63077e87b1f72b2bac97dd6cccfceefd9a479aaea65defc9e7411e86c1cd9",
       "classification": "source",
       "source_sha256": "cf69826745d851356581efd62feb89141afa6b667420db824f92107279239726",
-      "origin": "byte-identical baseline"
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
     },
     {
       "path": "trade_hub/research/allocations.py",
@@ -424,10 +438,10 @@
     },
     {
       "path": "trade_hub/research/engine.py",
-      "sha256": "d1532c134b829a9ea5b3d6a9c68bc13886e4c20561015676e3d4748ecbe55cbc",
+      "sha256": "7a44fcdf585c83067ba1e65a746953c5dbc6380890c7f50fb7a8b4795254f1c0",
       "classification": "source",
       "source_sha256": "d1532c134b829a9ea5b3d6a9c68bc13886e4c20561015676e3d4748ecbe55cbc",
-      "origin": "byte-identical baseline"
+      "origin": "reviewer-facing post-transfer update; original source identity preserved where available"
     },
     {
       "path": "trade_hub/research/equity/__init__.py",

@@ -1,4 +1,4 @@
-include AGENTS.md CONTRIBUTING.md SECURITY.md constraints.txt requirements-research.lock
+include LICENSE AGENTS.md CONTRIBUTING.md SECURITY.md constraints.txt requirements-research.lock
 recursive-include tests_research *.py
 recursive-include scripts *.py
 recursive-include docs *.md

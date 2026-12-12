@@ -1,6 +1,6 @@
 # Contributing
 
-Read [AGENTS.md](AGENTS.md), [mathematics](docs/mathematics.md), [research methodology](docs/research.md), [data migration](docs/data-migration.md) and [release gates](docs/release-checklist.md). Contributions require ownership/licence review; no project-wide licence grant is implied.
+Read [AGENTS.md](AGENTS.md), [mathematics](docs/mathematics.md), [research methodology](docs/research.md), [data migration](docs/data-migration.md) and [release gates](docs/release-checklist.md). First-party source is offered under the MIT License (see LICENSE); contributions must meet the project's attribution, security and licence requirements. Third-party code and data remain subject to their own terms.
 
 Use Python 3.11–3.13 and the hash-locked environment. Run the full maintained suite, Ruff/format, mypy, Bandit, dependency audit, package builds and both artificial experiment suites. CI performs these checks with no historical data or provider credential. Tests use temporary local SQLite/Parquet and a disposable Unix-socket peer; external network sockets are disabled.
 

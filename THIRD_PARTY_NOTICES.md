@@ -1,6 +1,6 @@
 # Third-party dependency and attribution review
 
-No third-party source tree, dependency wheel, tool binary, market dataset or academic PDF is bundled in this repository. Dependencies are installed separately from the exact hash lock. Their licences remain their respective owners' licences; this document does not select a licence for Trade Hub Research.
+No third-party source tree, dependency wheel, tool binary, market dataset or academic PDF is bundled in this repository. Dependencies are installed separately from the exact hash lock. Their licences remain their respective owners' licences. The project's MIT License covers first-party code and documentation only, not upstream dependencies, datasets or copied binaries.
 
 The [machine-readable inventory](release/dependency-licenses.json) records 82 locked installed distributions, their available licence metadata, project references and hashes of notice/licence files. Eighty installed distributions provided such files. `packageurl-python` and `pyluach` supplied MIT metadata/classifiers but no installed notice file was found; exact upstream notice provenance remains a distribution-review item. Metadata is evidence, not a legal determination or full cross-platform binary review.
 
