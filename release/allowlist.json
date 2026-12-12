@@ -130,6 +130,12 @@
       "origin": "reviewed release change from baseline"
     },
     {
+      "path": "docs/paper.md",
+      "classification": "protocol_or_documentation",
+      "origin": "first-party platform revision",
+      "sha256": "df5b3e4557e8551235a8b86aacbf03584acd9443f5c1461ed321909e3bce7c65"
+    },
+    {
       "path": "docs/provider.md",
       "sha256": "c08d4b782958fcca3d72b4aa28a697fb862f7815b3c8b6a2d4ebfa336b993b2f",
       "classification": "protocol_or_documentation",
@@ -183,7 +189,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "c45e448358407885b52fb577377cf9c768476528a25117fdaaf442082663f5cf",
+      "sha256": "d14e50b6bc5d9ea50dd389f5dc3ba225fb4e177dc3908bf0dcf2451904cde667",
       "classification": "metadata_or_configuration",
       "source_sha256": "833169c7b8e03211ad51a72f347acd76d3f5fe6bc3681f53b13b257fc2bf9d95",
       "origin": "first-party platform revision"
@@ -329,6 +335,12 @@
       "classification": "artificial_tests",
       "source_sha256": "ab31c3a1995092e1792cdc9916550601dc7a899feb0fa4f1f7f28607f825122f",
       "origin": "first-party platform revision"
+    },
+    {
+      "path": "tests_research/test_journal.py",
+      "classification": "artificial_tests",
+      "origin": "first-party platform revision",
+      "sha256": "d59dc5d6612e1c33544baa36b015739af3c57c46ba88dbb7046500a56b5b527e"
     },
     {
       "path": "tests_research/test_market.py",
@@ -566,6 +578,12 @@
       "sha256": "5329b24c7a9f0b25a91d968cf952b3d2b856b79e574a88b33772c105a265ee5c"
     },
     {
+      "path": "trade_hub/trading/__main__.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "ed89077697a7e4672239b2b478f15cb7b92e0ffe74831666484af3eadbafa2c2"
+    },
+    {
       "path": "trade_hub/trading/contracts.py",
       "classification": "source",
       "origin": "first-party platform revision",
@@ -578,10 +596,22 @@
       "sha256": "2f2453e1ee4c1b7fddf40fabd21e201a1c852c40b04e6a0568f8c62898421fdd"
     },
     {
+      "path": "trade_hub/trading/paper.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "a48c00c8395bbc96b0066fec3b907e478e149c7f0a9a8444b3bddbef6f1d2ebb"
+    },
+    {
       "path": "trade_hub/trading/risk.py",
       "classification": "source",
       "origin": "first-party platform revision",
       "sha256": "cce0fc90172ef34001719b87c6e2fa9b1d6d163005d434ffb1d9400ce9f0a4f5"
+    },
+    {
+      "path": "trade_hub/trading/strategy.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "3887d1deb99e1de1c79d2b724cb4dfa1a270c08350475fca7c1e807f842205a1"
     }
   ]
 }
