@@ -75,6 +75,12 @@
       "origin": "byte-identical baseline"
     },
     {
+      "path": "docs/broker.md",
+      "classification": "protocol_or_documentation",
+      "origin": "first-party platform revision",
+      "sha256": "e3a10bf0a2d92a9535fce90294e6d55a2dc6ce00de03e1310087a22f77cc73a5"
+    },
+    {
       "path": "docs/data-migration.md",
       "sha256": "dcf5d681183560303021e415075884f8d9fede37f5a6f7b5fa363f4cf5404516",
       "classification": "protocol_or_documentation",
@@ -350,6 +356,12 @@
       "origin": "byte-identical baseline"
     },
     {
+      "path": "tests_research/test_paper_gateway.py",
+      "classification": "artificial_tests",
+      "origin": "first-party platform revision",
+      "sha256": "9b573991058f36554000200a86f97e22b4021de0e6d605e173b7f4c19a9b3ad6"
+    },
+    {
       "path": "tests_research/test_publication_allowlist.py",
       "sha256": "7bfd27b0c4ddf9fe95e8785842671541a3f91bb927285bb92739d70225fccac3",
       "classification": "artificial_tests",
@@ -582,6 +594,12 @@
       "classification": "source",
       "origin": "first-party platform revision",
       "sha256": "ed89077697a7e4672239b2b478f15cb7b92e0ffe74831666484af3eadbafa2c2"
+    },
+    {
+      "path": "trade_hub/trading/alpaca.py",
+      "classification": "source",
+      "origin": "first-party platform revision",
+      "sha256": "cc68446fe220434607b5c82c6d0e91c8087b6f8986955ef6441f9a32c01e8d80"
     },
     {
       "path": "trade_hub/trading/contracts.py",
