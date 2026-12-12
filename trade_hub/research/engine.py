@@ -218,7 +218,10 @@ def target_weights(history: pd.DataFrame, strategy: Strategy) -> pd.Series:
 def _trade(
     pre: float, holdings: np.ndarray, target: np.ndarray, fee: float
 ) -> tuple[np.ndarray, float]:
-    """Solve E_after = E_before - fee * sum(abs(E_after * target - holdings))."""
+    """Return post-fee dollar positions and cost at a decimal one-way fee.
+
+    The residual E + fee * ||E target - holdings||_1 - pre increases strictly
+    for unit gross or less. Affordable liquidation brackets its zero on [0, pre]."""
     if pre <= 0 or fee * np.abs(holdings).sum() >= pre:
         raise ValueError("portfolio insolvent or liquidation cost exceeds equity")
     if fee == 0:

@@ -1,4 +1,20 @@
-# Candidate verification record
+# Reproducing release checks
+
+Match the desired revision to its [workflow run](https://github.com/duchuyduong/trade-hub-research/actions/workflows/research.yml). The [original candidate](https://github.com/duchuyduong/trade-hub-research/actions/runs/48971512449), [documentation review](https://github.com/duchuyduong/trade-hub-research/actions/runs/48993043340) and [documentation merge](https://github.com/duchuyduong/trade-hub-research/actions/runs/48995119805) precede final release validation. Historical counts below refer to their stated revisions.
+
+Use a full checkout with all branches. Follow the [installation instructions](../../README.md), then repeat the [workflow](../../.github/workflows/research.yml) on each supported interpreter. For the publication checks run
+
+```sh
+git fsck --full
+python scripts/verify_allowlist.py --history
+python scripts/audit_release.py --tree HEAD
+python scripts/audit_release.py --history
+gitleaks git . --log-opts="--all" --redact --no-banner
+```
+
+A source archive alone cannot demonstrate history integrity. Compare the installed wheel's Python files byte for byte with the allowlisted package paths. Inspect the source distribution for extra files beyond the reviewed tree and generated packaging metadata. Keep builds and run receipts outside version control. Remote logs and artifacts have finite retention.
+
+## Historical private candidate record
 
 The original baseline at `4284b65` had 184 maintained tests and successful Research validation CI. That evidence belongs to the original repository. The candidate adds acceptance/provenance rejection tests and retains the underlying mathematical/accounting expectations. No legacy failure is relabelled as passing.
 

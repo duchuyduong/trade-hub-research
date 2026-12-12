@@ -22,6 +22,7 @@ from .ingestion import (
 
 
 def main() -> None:
+    """Fetch observed vintages or export an explicitly dated local snapshot."""
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     fetch = sub.add_parser(

@@ -64,7 +64,7 @@ python -m trade_hub.research.equity.dataset references \
   --output results/vendor-panels
 python -m trade_hub.research.equity.acceptance \
   --panel results/vendor-panels/source --comparisons results/reference-validation \
-  --study-role vendor_sensitivity_source --output results/source-acceptance
+  --protocol docs/historical-equity-amendment.md --study-role vendor_sensitivity_source --output results/source-acceptance
 python -m trade_hub.research.equity.study \
   --panel results/vendor-panels/source --factors results/audit-inputs/factors.zip \
   --acceptance results/source-acceptance/acceptance.json \

@@ -244,6 +244,7 @@ def render(study: Path, output: Path) -> None:
 
 
 def main() -> None:
+    """Render private diagnostics for a completed conditional study."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

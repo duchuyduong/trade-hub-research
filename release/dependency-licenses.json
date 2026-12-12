@@ -564,22 +564,6 @@
       "project_urls": [],
       "license_files": [
         {
-          "path": "license_expression-30.4.4.dist-info/INSTALLER",
-          "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
-        },
-        {
-          "path": "license_expression-30.4.4.dist-info/METADATA",
-          "sha256": "1f8fc95adb7c2fead6d6b52cc2da09d4177b24bfac067f7a4dbdc666e72495fb"
-        },
-        {
-          "path": "license_expression-30.4.4.dist-info/RECORD",
-          "sha256": "9dc29efa109e7e41f8396833dd7bf9cb09c587d3213343a269cc2420c8b075d5"
-        },
-        {
-          "path": "license_expression-30.4.4.dist-info/WHEEL",
-          "sha256": "ff309ddcdd65ebd02bc724dbf2bcc4a0ff53a5b61792a44548d383e4ebb19d3b"
-        },
-        {
           "path": "license_expression-30.4.4.dist-info/licenses/AUTHORS.rst",
           "sha256": "d281b77e2e6dd089de830c623cf1c31e029d8232d0bd762005bf69bd5417f8e9"
         },
@@ -602,10 +586,6 @@
         {
           "path": "license_expression-30.4.4.dist-info/licenses/apache-2.0.LICENSE",
           "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-        },
-        {
-          "path": "license_expression-30.4.4.dist-info/top_level.txt",
-          "sha256": "7bc49a7d5309e9eea715dfd3c41185428564f010b189ec29c9742d0c6356bdb1"
         }
       ]
     },
@@ -798,7 +778,14 @@
         "License :: OSI Approved :: MIT License"
       ],
       "project_urls": [],
-      "license_files": []
+      "license_files": [],
+      "upstream_notice": {
+        "sdist_sha256": "1252ce3a102372ca6f86eb968e16f9014c4ba511c5c37d95a7f023e2ca6e5c25",
+        "filename": "mit.LICENSE",
+        "sha256": "8e442c79545ac0c0a1a2cf0cf213312a45826acd6cdc6af223447dd5f708ee5d",
+        "copyright": "Copyright (c) the purl authors",
+        "license": "MIT"
+      }
     },
     {
       "name": "packaging",
@@ -1163,7 +1150,14 @@
         "Documentation, https://readthedocs.org/projects/pyluach/",
         "Source, https://github.com/simlist/pyluach"
       ],
-      "license_files": []
+      "license_files": [],
+      "upstream_notice": {
+        "sdist_sha256": "ec6e30669d1df50c9ca160486da44a8195bb4c7a5d3d533990d0c5b03accd281",
+        "filename": "license.txt",
+        "sha256": "a6900a379815872f27df1aac58d8c249ddd085259f6bab6768e162cc82d346b1",
+        "copyright": "Copyright (c) 2014 Meir S. List",
+        "license": "MIT"
+      }
     },
     {
       "name": "pymysql",

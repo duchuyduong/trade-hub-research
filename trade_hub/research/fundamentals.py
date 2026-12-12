@@ -88,6 +88,7 @@ class FilingBook:
         ).hexdigest()
 
     def as_of(self, security_id: str, cutoff: datetime) -> tuple[Filing, ...]:
+        """Return the latest public vintage per fiscal end, newest period first."""
         if cutoff.tzinfo is None or cutoff.utcoffset() is None:
             raise ValueError("cutoff must be timezone aware")
         latest: dict[date, Filing] = {}
@@ -105,8 +106,8 @@ def accrual_scores(current: Filing, previous: Filing) -> tuple[float, float]:
 
     STA variant: delta(non-cash current assets - non-debt/non-tax current
     liabilities) minus current-period depreciation, scaled by average assets.
-    SNOA variant: operating assets minus operating liabilities over current assets
-    total. This explicitly specified proxy is not an exact replication of the old
+    SNOA variant: operating assets minus operating liabilities over current-period
+    total assets. This explicitly specified proxy is not an exact replication of the old
     SNOA code or a published paper's full variable construction.
     """
     age = (current.fiscal_end - previous.fiscal_end).days
@@ -136,7 +137,7 @@ def accrual_signal(
     """Create a causal long-low/short-high signal for the dynamic simulator.
 
     Use midnight UTC on the decision date as a conservative cutoff: filings on
-    that same day become eligible from the following session. No missing values
+    that day after midnight become eligible from the following session. No missing values
     are filled with zero, and stale or nonconsecutive filings are excluded.
     """
     if kind not in ("sta", "snoa") or max_age_days < 1:

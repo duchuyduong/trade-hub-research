@@ -310,6 +310,7 @@ def run_study(
 
 
 def main() -> None:
+    """Check the receipt and evaluate only the specified frozen study role."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--acceptance", type=Path, required=True)
     parser.add_argument("--panel", type=Path, required=True)

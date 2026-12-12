@@ -189,6 +189,7 @@ def parse_factors(data: bytes, start: str = FIRST, end: str = LAST) -> pd.DataFr
 
 
 def main() -> None:
+    """Evaluate the separate industry portfolio protocol and optional factors."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--archive", type=Path, help="locally acquired original archive"

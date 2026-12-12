@@ -241,6 +241,7 @@ def require_acceptance(
 
 
 def main() -> None:
+    """Bind panel and comparison evidence to the requested role and protocol."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--panel", type=Path, required=True)
     parser.add_argument("--comparisons", type=Path, required=True)

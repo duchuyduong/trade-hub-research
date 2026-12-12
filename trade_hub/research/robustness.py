@@ -132,6 +132,7 @@ def run_diagnostics(study: Path, factor_archive: Path, output: Path) -> None:
 
 
 def main() -> None:
+    """Recompute dependence diagnostics from an existing industry study."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study", type=Path, required=True)
     parser.add_argument("--factor-archive", type=Path, required=True)

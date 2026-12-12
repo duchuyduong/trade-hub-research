@@ -43,6 +43,7 @@ class MarketTape:
     delist_return: pd.DataFrame
 
     def validate(self) -> None:
+        """Reject misaligned calendars, illegal state transitions and ambiguous payoffs."""
         p = self.close
         if (
             not isinstance(p.index, pd.DatetimeIndex)

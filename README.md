@@ -1,6 +1,6 @@
 # Trade Hub Research
 
-**A reproducible quantitative equity research and portfolio optimisation framework.**
+**Does the path of past returns add information beyond their magnitude?**
 
 Trade Hub Research is a typed Python framework for studying cross-sectional momentum,
 information discreteness, short-horizon reversal, risk-based portfolio construction,
@@ -11,7 +11,7 @@ system or a claim of investable returns.
 
 **Release candidate:** `0.4.0rc1` | **Python:** 3.11-3.13 |
 **License:** [MIT](LICENSE) for first-party software and documentation |
-**Validation:** [CI evidence](https://github.com/duchuyduong/trade-hub-research/actions/runs/48971512449)
+**Validation:** [Workflow runs](https://github.com/duchuyduong/trade-hub-research/actions/workflows/research.yml)
 
 ## How to evaluate this project
 
@@ -22,6 +22,10 @@ system or a claim of investable returns.
 | [Simulation engine](trade_hub/research/engine.py) | Decision-time target weights, next-close execution and exact transaction-fee accounting |
 | [Portfolio optimisers](trade_hub/research/allocations.py) | Projected-gradient minimum variance, equal-risk contribution and beta projection |
 | [Lifecycle simulator](trade_hub/research/market.py) | Security states, stale prices, terminal settlements, capacity and short borrowing |
+| [Corporate actions](trade_hub/data/corporate_actions.py) and [acceptance](trade_hub/research/equity/acceptance.py) | Reinvested distributions, session gaps and the evidence required before evaluation |
+| [Filing vintages](trade_hub/research/fundamentals.py) | Public availability, restatements and accrual definitions |
+| [Statistical validation](trade_hub/research/validation.py) and [FF3](trade_hub/research/factor_model.py) | Rolling selection, paired inference, Holm families and HAC errors |
+| [Independent references](tests_research/test_independent_references.py) | SciPy optimisation and root checks, statsmodels and manual accounts |
 | [Validation tests](tests_research/) | Independent share-ledger and analytical references, temporal invariants, edge cases and provider tests |
 | [Recovery and research status](docs/release/research-status.md) | Recovered historical prices, blocked primary hypotheses and limitations |
 | [Reproducibility record](docs/release/verification.md) | Exact tested environment and original release-candidate evidence |
@@ -56,9 +60,7 @@ not economic profitability. Re-run with a *new* output directory if prior result
 already exist.
 
 The original release candidate passed **211 maintained tests** on Python 3.11,
-3.12 and 3.13 (85.05% combined statement/branch coverage). Every code change must
-be retested; the linked CI run verifies the original candidate root commit, not
-automatically any later changes.
+3.12 and 3.13 (85.05% combined statement/branch coverage). For later revisions, match the commit to its workflow run and inspect the test and coverage summaries in each matrix job.
 
 ## Architecture at a glance
 
@@ -96,7 +98,7 @@ and [historical data contract](docs/data-migration.md).
   discrepancies. **All 126 primary accounts remain blocked before performance
   evaluation.** No selected securities were removed or replaced.
 - A distinct six-stock, survivor-conditioned sensitivity study completed privately
-  but cannot establish broad-universe alpha. Numerical results and raw/daily
+  with a negative, statistically uncertain incremental FIP finding. It cannot establish broad-universe alpha. Numerical results and raw/daily
   datasets are withheld pending redistribution review.
 - Historical security identities, full noncash distributions, point-in-time
   universe membership, filing availability, borrowing and realistic execution
@@ -118,9 +120,7 @@ research outputs, or the development repository's historical Git objects.
 The first-party source and documentation are offered under the
 [MIT License](LICENSE). Dependencies and third-party datasets retain their own
 licences and usage restrictions; see [third-party notices](THIRD_PARTY_NOTICES.md)
-and [licensing scope](docs/licensing.md). The repository is currently a
-**private release candidate**, not an approved public release or validated
-live-trading implementation.
+and [licensing scope](docs/licensing.md). Version 0.4.0rc1 is a source-only software prerelease. No live execution is supported.
 
 [Contribution guide](CONTRIBUTING.md) | [Security](SECURITY.md) |
 [Publication policy](docs/release/transfer.md)

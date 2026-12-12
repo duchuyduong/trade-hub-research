@@ -348,3 +348,31 @@ def test_nullable_market_flags_keep_boolean_semantics():
     nullable.member.iloc[0, 0] = pd.NA
     with pytest.raises(ValueError, match="boolean"):
         nullable.validate()
+
+
+def test_fip_blend_ranks_before_filter_and_uses_average_ties() -> None:
+    # A and D have ID=-1, B and E have ID=-0.75. C and F are
+    # ineligible (ID=0) but separate their directional ranks.
+    prices = pd.DataFrame(
+        {
+            "A": [100, 101, 102, 103, 104],
+            "B": [100, 110, 120, 130, 130],
+            "C": [100, 130, 110, 130, 120],
+            "D": [100, 99, 98, 97, 96],
+            "E": [100, 90, 80, 70, 70],
+            "F": [100, 70, 90, 70, 80],
+        }
+    )
+
+    def select(kind: str) -> list[float]:
+        return target_weights(
+            prices, Strategy(kind, lookback=4, skip=0, holdings=1)
+        ).tolist()
+
+    assert select("fip_combined") == [0.5, 0, 0, -0.5, 0, 0]
+    # Average ID ranks 1.5 and 3.5 give tied sums 4.5. Stable order
+    # favours A on the long side and D on the short side.
+    assert select("fip_momentum") == [0.5, 0, 0, -0.5, 0, 0]
+    prices["G"] = [100, 120, 110, 120, 115]
+    prices["H"] = [100, 80, 90, 80, 85]
+    assert select("fip_momentum") == [0, 0.5, 0, 0, -0.5, 0, 0, 0]

@@ -86,3 +86,52 @@ def test_walk_forward_never_uses_test_prices_for_selection() -> None:
     pd.testing.assert_frame_equal(trials[trials.fold == 0], btrials[btrials.fold == 0])
     assert (a.train_end < a.test_start).all()
     assert (a.test_end.iloc[:-1].to_numpy() < a.test_start.iloc[1:].to_numpy()).all()
+
+
+def test_daily_shrinkage_and_beta_projection_against_least_squares() -> None:
+    r = sample_returns()
+    x = r.to_numpy()
+    centered = x - x.mean(axis=0)
+    sample = centered.T @ centered / (len(x) - 1)
+    expected = sample.copy()
+    expected[~np.eye(4, dtype=bool)] *= 0.8
+    expected += np.eye(4) * np.trace(sample) * 1e-8 / 4
+    np.testing.assert_allclose(shrunk_covariance(r), expected, atol=1e-16)
+
+    # Remove fitted intercept and beta components via two independent OLS fits.
+    ones = np.ones(len(x))
+    slopes = np.linalg.lstsq(np.column_stack((ones, x.mean(axis=1))), x, rcond=None)[0][
+        1
+    ]
+    design = np.column_stack((np.ones(4), slopes))
+    raw = pd.Series([0.5, 0, 0, -0.5], index=r.columns)
+    residual = raw - design @ np.linalg.lstsq(design, raw, rcond=None)[0]
+    np.testing.assert_allclose(
+        beta_neutral(raw, r), residual / residual.abs().sum(), atol=1e-12
+    )
+
+
+def test_circular_bootstrap_against_scalar_blocks_and_holm_reference() -> None:
+    from statsmodels.stats.multitest import multipletests
+
+    # Binary fractions keep the centred-null equality boundary exact.
+    x = np.array([4, -2, 3, -5, 6, -1, 2, -3]) / 1024
+    baseline = pd.Series(np.arange(8) / 512)
+    result = paired_block_bootstrap(baseline + x, baseline, block=3, draws=200, seed=71)
+    rng = np.random.default_rng(71)
+    means = []
+    for _ in range(200):
+        path = []
+        while len(path) < len(x):
+            start = int(rng.integers(len(x)))
+            path.extend(x[(start + j) % len(x)] for j in range(3))
+        means.append(sum(path[: len(x)]) / len(x))
+    assert result["ci_lower"] == pytest.approx(np.percentile(means, 2.5) * 252)
+    assert result["ci_upper"] == pytest.approx(np.percentile(means, 97.5) * 252)
+    assert result["p_positive"] == pytest.approx(
+        (1 + sum(m >= 2 * x.mean() for m in means)) / 201
+    )
+    family = [0.6, 0.04, 0.04, 0.001, 1.0, 0.2]
+    np.testing.assert_allclose(
+        holm_adjust(family), multipletests(family, method="holm")[1]
+    )

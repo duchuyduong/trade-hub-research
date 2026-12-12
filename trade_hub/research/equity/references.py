@@ -153,6 +153,7 @@ def validate_references(
     *,
     symbols: tuple[str, ...] = REFERENCE_SYMBOLS,
 ) -> None:
+    """Compare specified legacy tracks with revised references and record failures."""
     if (
         not symbols
         or len(set(symbols)) != len(symbols)
@@ -222,6 +223,7 @@ def validate_references(
 
 
 def main() -> None:
+    """Validate actions and prices from retained source and reference files."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--references", type=Path, required=True)

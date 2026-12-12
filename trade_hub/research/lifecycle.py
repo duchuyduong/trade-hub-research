@@ -246,6 +246,7 @@ def run_market_suite(
 
 
 def main() -> None:
+    """Run capacity scenarios on a supplied or artificial security tape."""
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--synthetic", action="store_true")

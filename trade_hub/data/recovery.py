@@ -83,6 +83,7 @@ def serial(value: Any) -> Any:
 
 
 def digest_file(path: Path) -> str:
+    """Stream file bytes into SHA-256 and return the hexadecimal digest."""
     h = hashlib.sha256()
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
@@ -149,6 +150,7 @@ def readonly_recovery(
 def table_schema(
     connection: Any, database: str, table: str
 ) -> tuple[pa.Schema, list[dict[str, Any]], str]:
+    """Return Arrow schema, SQL metadata and the single streaming key for InnoDB."""
     if table not in TABLES:
         raise ValueError("table is outside the recovery allowlist")
     with connection.cursor() as cursor:
@@ -307,6 +309,7 @@ def export_snapshot(
 
 
 def main() -> None:
+    """Export a read-only snapshot after verifying the supplied recovery identity."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket", type=Path, required=True)
     parser.add_argument("--expected-datadir", type=Path, required=True)
