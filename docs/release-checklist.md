@@ -25,3 +25,7 @@ The original private credential exposure remains unresolved and outside this dis
 - [ ] Independently reserved confirmation dataset/protocol before any new outcome inspection.
 
 All 126 primary accounts remain blocked. The survivor-conditioned six-stock sensitivity and industry experiment are separate exploratory evidence; negative findings remain unchanged. Software acceptance cannot check these research boxes.
+
+## 0.5.0rc1 preparation
+
+Repeat the software gates above against the new commit. Keep the original tag and published record intact. Verify installed module identities, journal restart, artificial replay, separate comparison checks and paper-only endpoint restrictions. Record the GitHub runs and limitations in the new prerelease notes. No account authorisation, empirical unblock or real-money approval follows from preparing the candidate.
