@@ -11,8 +11,6 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Protocol
 
-import pandas as pd
-
 from .ingestion import Request, Snapshot, SnapshotStore, daily_bars
 
 
@@ -99,9 +97,27 @@ def export_sessions(
     missing = [d for d in sessions if d not in rows]
     output.mkdir(parents=True, exist_ok=False)
     path = output / "bars.parquet"
-    pd.DataFrame([asdict(rows[d]) for d in sessions if d in rows]).to_parquet(
-        path, index=False
+    # An all-missing calendar still has the same typed, zero-row schema.
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    schema = pa.schema(
+        [
+            ("session", pa.date32()),
+            ("open", pa.float64()),
+            ("high", pa.float64()),
+            ("low", pa.float64()),
+            ("close", pa.float64()),
+            ("adjusted_close", pa.float64()),
+            ("volume", pa.int64()),
+            ("dividend", pa.float64()),
+            ("split", pa.float64()),
+        ]
     )
+    table = pa.Table.from_pylist(
+        [asdict(rows[d]) for d in sessions if d in rows], schema=schema
+    )
+    pq.write_table(table, path)
     record = dict(
         request=request.identity,
         observed=snapshot.observed_at.isoformat(),
