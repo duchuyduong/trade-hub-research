@@ -49,10 +49,10 @@
     },
     {
       "path": "README.md",
-      "sha256": "71fa90f6d54a03d73c6ea1e1bd0a8237d42ddde485452ceb688980c5f6868f9b",
+      "sha256": "15b579976a40ebc3e886fd952c1e06135159f739bb653d4f9e115b60a653572d",
       "classification": "protocol_or_documentation",
       "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
-      "origin": "first-party platform revision"
+      "origin": "0.5.0rc1 reviewer documentation corrected without altering research evidence"
     },
     {
       "path": "SECURITY.md",
@@ -162,10 +162,10 @@
     },
     {
       "path": "docs/release-checklist.md",
-      "sha256": "90d7d6198e85c32c58d6aa4fbd1045458145d018c82d06a72d22368b382c13b3",
+      "sha256": "a83da6a33710a7860a09c5e5212846e3c4828d027a7b6843e75d1f8175aa8e92",
       "classification": "protocol_or_documentation",
       "source_sha256": "ec0a40f2798221397e1ec7a5a669a4496f5667607b831ba807da249435c5e686",
-      "origin": "first-party platform revision"
+      "origin": "0.5.0rc1 reviewer documentation corrected without altering research evidence"
     },
     {
       "path": "docs/release/pr6-review.md",
