@@ -22,3 +22,12 @@ The 2026-12-10 study is summarised without numerical outputs in [the empirical r
 ## Exploratory dependence diagnostics
 
 After the frozen study, run `python -m trade_hub.research.robustness --study results/industry --factor-archive /private/F-F_Research_Data_Factors_daily_CSV.zip --output results/industry-robustness`. It verifies the factor archive identity, hashes every daily account input, reports all 48 FIP contrasts at blocks 5/10/21/63 (2,000 draws, seed 42), Holm correction across all phase/cost contrasts per block and across all sensitivity contrasts, plus 252 FF3 regressions at HAC lags 0/5/21. It also reports RF-excess Sharpe and arithmetic market-return differences. It makes no selection, changes no account and creates no new confirmation sample. Additional generated diagnostics stay outside Git.
+
+## Post-hoc momentum-adjusted factor sensitivity
+
+An optional [FF3, FF5 and FF5-plus-momentum attribution extension](factor-attribution.md)
+examines all existing accounts and both predeclared FIP-minus-momentum
+contrasts. It checks exact session alignment and archive identities; its
+statistical tests are verified against statsmodels. Both original phases
+have been used, so this is explicitly exploratory analysis, **not an
+independently confirmed result**. No new empirical outcome is claimed here.

@@ -30,6 +30,7 @@ A separate opt-in adapter supports restricted Alpaca paper orders. Live routing 
 | [Lifecycle simulator](trade_hub/research/market.py) | Security states, stale prices, terminal settlements, capacity and short borrowing |
 | [Corporate actions](trade_hub/data/corporate_actions.py) and [acceptance](trade_hub/research/equity/acceptance.py) | Reinvested distributions, session gaps and the evidence required before evaluation |
 | [Filing vintages](trade_hub/research/fundamentals.py) | Public availability, restatements and accrual definitions |
+| [Post-hoc factor attribution](docs/factor-attribution.md) | Descriptive FF3 / FF5 / FF5-plus-momentum controls and independently validated paired FIP-minus-momentum regressions |
 | [Statistical validation](trade_hub/research/validation.py) and [FF3](trade_hub/research/factor_model.py) | Rolling selection, paired inference, Holm families and HAC errors |
 | [Independent references](tests_research/test_independent_references.py) | SciPy optimisation and root checks, statsmodels and manual accounts |
 | [Validation tests](tests_research/) | Independent share-ledger and analytical references, temporal invariants, edge cases and provider tests |

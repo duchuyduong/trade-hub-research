@@ -49,10 +49,10 @@
     },
     {
       "path": "README.md",
-      "sha256": "15b579976a40ebc3e886fd952c1e06135159f739bb653d4f9e115b60a653572d",
+      "sha256": "bd37be1977f526774457048fdfa984a645f0b90e55804882627653cb996eca36",
       "classification": "protocol_or_documentation",
       "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
-      "origin": "0.5.0rc1 reviewer documentation corrected without altering research evidence"
+      "origin": "post-hoc scientific reproducibility extension; original evidence retained"
     },
     {
       "path": "SECURITY.md",
@@ -106,6 +106,13 @@
       "sha256": "e8678fa6f0dfd3457b3e95e079f46e0f807781e3ba68726f79f22a6be728b324"
     },
     {
+      "path": "docs/factor-attribution.md",
+      "sha256": "b13f8074dce193baf96b4027f079e4dd1989076d85c54b9a1237ebf4bbafaa5f",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "b13f8074dce193baf96b4027f079e4dd1989076d85c54b9a1237ebf4bbafaa5f",
+      "origin": "new first-party exploratory factor-attribution implementation and tests"
+    },
+    {
       "path": "docs/historical-equity-amendment.md",
       "sha256": "7fc2556bfc9d30d7c956d2b2d28b1db6918e17df3fc20b5a137cb7349751a899",
       "classification": "protocol_or_documentation",
@@ -121,10 +128,10 @@
     },
     {
       "path": "docs/industry-study.md",
-      "sha256": "84bba1ba8cfe0972d9a2c89cb582c2e6048ee560e125ab441f27a28433aa303b",
+      "sha256": "f2aae55df4a812c299a9acf8118cec6a33eefeb73e4c5093cef7176aeb8d3315",
       "classification": "protocol_or_documentation",
       "source_sha256": "79d314ff97c9f5dd7d6d61e3999ac391c60b8939f2b54601eff5492f8362e58b",
-      "origin": "reviewed release change from baseline"
+      "origin": "post-hoc scientific reproducibility extension; original evidence retained"
     },
     {
       "path": "docs/licensing.md",
@@ -219,10 +226,10 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "ca0220711fb17ce61a0325f06392398802b0c3afaba7cfb3e45bdf2a8a2f54e6",
+      "sha256": "e0987fd2110ec25130c1e60bcbdbd5a8c910580749cc5950bbaf686e835963a4",
       "classification": "metadata_or_configuration",
       "source_sha256": "833169c7b8e03211ad51a72f347acd76d3f5fe6bc3681f53b13b257fc2bf9d95",
-      "origin": "first-party platform revision"
+      "origin": "post-hoc scientific reproducibility extension; original evidence retained"
     },
     {
       "path": "release/allowlist.json",
@@ -335,6 +342,13 @@
       "classification": "artificial_tests",
       "origin": "first-party platform revision",
       "sha256": "bbae2342da46d25473766b12a20de24215e1b3afed352b133d61a854aa2b73cb"
+    },
+    {
+      "path": "tests_research/test_extended_factors.py",
+      "sha256": "c46109674451b1c5c9f2d816497c02ad68278ac7254f3d89e568f442ed18b3ec",
+      "classification": "artificial_tests",
+      "source_sha256": "c46109674451b1c5c9f2d816497c02ad68278ac7254f3d89e568f442ed18b3ec",
+      "origin": "new first-party exploratory factor-attribution implementation and tests"
     },
     {
       "path": "tests_research/test_factor_model.py",
@@ -562,6 +576,13 @@
       "classification": "source",
       "source_sha256": "392f930c81b38f762b48d8246cab5cfc81b53656e6eed1c76730406e58c8ae1e",
       "origin": "reviewed release change from baseline"
+    },
+    {
+      "path": "trade_hub/research/extended_factors.py",
+      "sha256": "05059c22c85a0b83c79d06eaf31af0f948582f9b089f3d212ab69e164ffd4f5c",
+      "classification": "source",
+      "source_sha256": "05059c22c85a0b83c79d06eaf31af0f948582f9b089f3d212ab69e164ffd4f5c",
+      "origin": "new first-party exploratory factor-attribution implementation and tests"
     },
     {
       "path": "trade_hub/research/factor_model.py",
