@@ -1,48 +1,126 @@
 # Trade Hub Research
 
-A private release candidate for reproducible quantitative finance research: causal signals, explicit portfolio accounting, independent numerical references and auditable data contracts. The validated software platform is distinct from the **blocked broad historical equity study**. No executable-alpha, survivorship-free universe or point-in-time accounting-factor replication is claimed.
+**A reproducible quantitative equity research and portfolio optimisation framework.**
 
-## Reproduce the software checks
+Trade Hub Research is a typed Python framework for studying cross-sectional momentum,
+information discreteness, short-horizon reversal, risk-based portfolio construction,
+and accounting-based signals under explicit data-availability and execution assumptions.
+It separates signals, portfolio accounting, market-data quality, statistical inference,
+and experimental acceptance. The project is a **research framework**, not a brokerage
+system or a claim of investable returns.
 
-Python 3.11–3.13 are supported. Raw market data and credentials are unnecessary for tests or the default CI.
+**Release candidate:** `0.4.0rc1` | **Python:** 3.11-3.13 |
+**License:** [MIT](LICENSE) for first-party software and documentation |
+**Validation:** [CI evidence](https://github.com/duchuyduong/trade-hub-research/actions/runs/48971512449)
 
-```sh
-python -m venv .venv
+## How to evaluate this project
+
+| Start here | What it establishes |
+| --- | --- |
+| [Strategy reference](docs/strategy-reference.md) | All 14 price rules, two accounting proxies, signal equations, parameters and allocation rules |
+| [Mathematical specification](docs/mathematics.md) | Causal information sets, self-financing portfolios, shrinkage and risk budgeting, statistical inference |
+| [Simulation engine](trade_hub/research/engine.py) | Decision-time target weights, next-close execution and exact transaction-fee accounting |
+| [Portfolio optimisers](trade_hub/research/allocations.py) | Projected-gradient minimum variance, equal-risk contribution and beta projection |
+| [Lifecycle simulator](trade_hub/research/market.py) | Security states, stale prices, terminal settlements, capacity and short borrowing |
+| [Validation tests](tests_research/) | Independent share-ledger and analytical references, temporal invariants, edge cases and provider tests |
+| [Recovery and research status](docs/release/research-status.md) | Recovered historical prices, blocked primary hypotheses and limitations |
+| [Reproducibility record](docs/release/verification.md) | Exact tested environment and original release-candidate evidence |
+
+## Research questions
+
+The principal empirical question is whether **information continuity adds value to
+cross-sectional momentum** after transaction costs, exposure differences and
+out-of-sample evaluation. Additional hypotheses examine covariance-based portfolio
+selection, risk decomposition and accrual-based cross-sectional signals. Strategies
+are specified before evaluation; unfavorable results and failed data-acceptance
+decisions are not removed.
+
+## Reproduce the software
+
+The commands below require **no live provider credential or private dataset**.
+Use an isolated environment, from the repository root:
+
+```bash
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --require-hashes -r requirements-research.lock
 python -m pip install --no-deps --no-build-isolation -e .
-python -m pytest -q --cov=trade_hub
-python -m trade_hub.research --synthetic --walk-forward --output results/fixed
-python -m trade_hub.research.lifecycle --synthetic --output results/lifecycle
+python -m pytest -q --cov=trade_hub --cov-report=term-missing
+python -m trade_hub.research --synthetic --walk-forward --output results/review-fixed
+python -m trade_hub.research.lifecycle --synthetic --output results/review-lifecycle
 ```
 
-Synthetic experiments demonstrate mechanics only. Each new output directory records source/input hashes, configuration and a completed or failed status. Do not overwrite earlier runs. See [verification](docs/release/verification.md) for actual tested versions, counts, checks and limitations.
+On a fresh output directory, both experiments emit a manifest and results files
+with reproducibility identifiers. **Synthetic experiments validate mechanics only**,
+not economic profitability. Re-run with a *new* output directory if prior results
+already exist.
 
-## Architecture
+The original release candidate passed **211 maintained tests** on Python 3.11,
+3.12 and 3.13 (85.05% combined statement/branch coverage). Every code change must
+be retested; the linked CI run verifies the original candidate root commit, not
+automatically any later changes.
 
-| Layer | Implementation | Evidence boundary |
-|---|---|---|
-| Acquisition | Paced asynchronous transport and immutable observed SQLite vintages; guarded read-only MariaDB recovery and exact-decimal Parquet | Observation time is not historical public availability; no source data are bundled. |
-| Contracts | Explicit session calendar, stable-ID/state/borrow/event inputs and dated filing vintages | Missing identities, prices, terminal distributions or publication times cannot be inferred. |
-| Simulation | Separate complete-panel wealth-unit and lifecycle/capacity accounts | Hypothetical fractional execution, costs and financing; no broker or exchange replication. |
-| Inference | Chronological evaluation, development-only selection, bootstrap/Holm and FF3/HAC | Used holdouts are exploratory; no winner or parameter is selected from them. |
-| Acceptance | Exact panel, liquidity, per-session comparison, parent receipts, role and protocol binding | Local integrity controls; hashes do not authenticate market truth, ownership or licensing. |
-| Release | Explicit per-file allowlist and entire fresh-history scans | Original history, vendor copies, raw data and daily outputs are excluded. |
+## Architecture at a glance
 
-The maintained library includes momentum/FIP variants, reversal, trend, low volatility, fixed covariance shrinkage, minimum variance, risk parity and estimated beta neutrality. These are transparent research implementations, with mathematical assumptions and independent references in [the specification](docs/mathematics.md).
+```text
+Validated inputs --> Causal signals --> Portfolio allocation --> Simulation
+      |                 |                     |                  |
+  price/action      formation date       weights, constraints    fees/borrow,
+  provenance        and availability     risk and exposure       cash, orders
+      +----------------------+------------------+-------------------+
+                             |
+                    Validation and inference
+             accounting oracles, walk-forward,
+             block bootstrap, Holm, FF3/HAC
+                             |
+                    Provenance and audit
+             code/input/config hashes, outcomes,
+                blocked studies and failed runs
+```
 
-## Research status
+Two simulators have **different contracts**: the fixed-panel engine consumes a
+complete total-return wealth index and trades hypothetical fractional units;
+the lifecycle engine requires explicitly supplied states, membership, borrow,
+liquidity and terminal-event information. Neither models a complete prime broker
+or guarantees execution at historical auction prices. See
+[research methodology](docs/research.md), [lifecycle contract](docs/lifecycle.md),
+and [historical data contract](docs/data-migration.md).
 
-The original frozen 20-track primary cohort remains intact, and all **126 planned primary accounts remain blocked before performance** on unresolved corporate-action/identity conflicts. No blocked security has been removed or replaced. The [blocked registry](release/blocked-primary.json) retains all selected tracks and specifications.
+## Research evidence and limitations
 
-A separate preregistered six-stock, survivor-conditioned vendor sensitivity had negative incremental FIP findings. It does not validate the broad equity study or establish investable alpha. Original numerical reports and all positive/negative outcomes remain unchanged in the original private repository; they are withheld here pending redistribution review. No research result was changed to improve performance, and no new holdout was opened or optimised.
+- The separate Kenneth French 12-industry study is **exploratory**, using
+  historical research portfolios rather than executable constituent shares.
+  Its used holdout found no supported positive incremental FIP effect.
+- A historical MariaDB recovery validated **17,903,193** raw daily observations,
+  but the frozen 20-track primary cohort has unresolved issuer/corporate-action
+  discrepancies. **All 126 primary accounts remain blocked before performance
+  evaluation.** No selected securities were removed or replaced.
+- A distinct six-stock, survivor-conditioned sensitivity study completed privately
+  but cannot establish broad-universe alpha. Numerical results and raw/daily
+  datasets are withheld pending redistribution review.
+- Historical security identities, full noncash distributions, point-in-time
+  universe membership, filing availability, borrowing and realistic execution
+  remain data-dependent research gates.
 
-Read the unchanged [primary protocol](docs/historical-equity-protocol.md), [amendment](docs/historical-equity-amendment.md), [independent PR #6 review](docs/release/pr6-review.md), [research status](docs/release/research-status.md) and [release gates](docs/release-checklist.md). The French industry study remains a separate experiment; its data are not downloaded by default CI.
+See [release review](docs/release/pr6-review.md),
+[research status](docs/release/research-status.md),
+[frozen research protocol](docs/historical-equity-protocol.md) and
+[release checklist](docs/release-checklist.md). Every conclusion is conditional
+on the documented information set and model assumptions.
 
-## Data and licensing
+## Data, contributions and licence
 
-This repository contains no MariaDB files, Parquet/Arrow snapshots, provider payloads, per-security histories, generated daily portfolios, vendor source copies or original Git objects. Read-only recovery requires explicit local inputs under [the migration contract](docs/data-migration.md). Empirical data must remain in private storage and satisfy the acceptance contract before use.
+All source-controlled examples are artificial or documentation-only. This
+repository does **not** include raw market datasets, MariaDB or Parquet
+snapshots, provider payloads, confidential credentials, unapproved numerical
+research outputs, or the development repository's historical Git objects.
 
-No repository-wide licence has been chosen or granted. The owner retains that decision. Dependency licences remain separate; [the licensing review](docs/licensing.md) and [third-party inventory](THIRD_PARTY_NOTICES.md) describe evidence and unresolved distribution obligations. This is a **private review candidate**, not an approved public release.
+The first-party source and documentation are offered under the
+[MIT License](LICENSE). Dependencies and third-party datasets retain their own
+licences and usage restrictions; see [third-party notices](THIRD_PARTY_NOTICES.md)
+and [licensing scope](docs/licensing.md). The repository is currently a
+**private release candidate**, not an approved public release or validated
+live-trading implementation.
 
-[Contribution guide](CONTRIBUTING.md) · [Security](SECURITY.md) · [Publication allowlist](release/allowlist.json) · [Transfer review](docs/release/transfer.md)
+[Contribution guide](CONTRIBUTING.md) | [Security](SECURITY.md) |
+[Publication policy](docs/release/transfer.md)

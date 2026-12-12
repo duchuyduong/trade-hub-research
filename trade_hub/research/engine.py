@@ -46,7 +46,13 @@ KINDS = (
 
 @dataclass(frozen=True)
 class Strategy:
-    """Fixed, predeclared signal and allocation parameters (session counts)."""
+    """Immutable research configuration in trading sessions.
+
+    ``lookback`` defines formation returns, ``skip`` excludes recent bars,
+    ``holdings`` limits ranked sleeves, and ``rebalance`` sets the interval.
+    Covariance allocation and trend proxies can use all eligible names.
+    See docs/strategy-reference.md for each exact rule and its limitations.
+    """
 
     kind: Kind
     lookback: int = 252
@@ -117,11 +123,22 @@ def validate_prices(prices: pd.DataFrame) -> pd.DataFrame:
 
 
 def target_weights(history: pd.DataFrame, strategy: Strategy) -> pd.Series:
-    """Construct weights from bars available at decision close, never future bars.
+    """Map causal formation-window prices into target signed portfolio weights.
 
-    FIP is a transparent, continuous-information momentum variant, not an exact
-    replication of the original paper. Zero-return days count in the denominator
-    but are neither positive nor negative. Equal-dollar long/short sleeves.
+    The input contains only information available at the decision close. The
+    ``lookback`` window uses L+1 closes for L simple returns and ``skip``
+    excludes the most recent decision-time bars. This routine returns zero
+    targets until sufficient history is available, except for buy-and-hold.
+
+    Momentum and reversal rank cumulative formation returns. FIP filters
+    additionally use sign(momentum) * (negative_days - positive_days) / L;
+    zero-return days count in L but neither signed count. Ranked long/short
+    sleeves are equal dollar-weighted; covariance and beta-based strategies
+    delegate to trade_hub.research.allocations. All rules and exceptions are
+    listed in docs/strategy-reference.md, with equations in docs/mathematics.md.
+
+    Targets express desired fractional *wealth-unit* exposure and are not
+    executable order promises, borrow locates or independently verified alpha.
     """
     w = pd.Series(0.0, index=history.columns, dtype=float)
     if strategy.kind == "buy_hold":

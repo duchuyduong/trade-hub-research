@@ -1,6 +1,6 @@
 # Repository agent instructions
 
-This is a fresh-history private Trade Hub Research candidate. Never import the original `.git`, fetch its old branches into this repository, copy vendor source, publish raw/private data, rotate credentials, change visibility, merge or delete branches without explicit owner approval. No project licence has been selected.
+This is a fresh-history private Trade Hub Research candidate. Never import the original `.git`, fetch its old branches into this repository, copy vendor source, publish raw/private data, rotate credentials, change visibility, merge or delete branches without explicit owner approval. The owner selected the MIT License for first-party software; final public publication remains unapproved.
 
 Observe only information available at the decision time. Never infer historical eligibility from invalid IPO dates, undated current metadata or fiscal period ends. Keep the fixed-panel wealth-unit and explicit lifecycle engines distinct. No unknown price, halt, delist payoff, noncash distribution or publication timestamp may be fabricated.
 

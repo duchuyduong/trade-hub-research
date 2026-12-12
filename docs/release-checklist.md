@@ -24,7 +24,8 @@ All 126 primary accounts remain blocked. The survivor-conditioned six-stock sens
 
 ## Owner-only release decisions
 
-- [ ] Select and approve exact repository licence text; none has been chosen here.
+- [x] Owner selected MIT for first-party code and documentation (12 December 2026).
+- [ ] Review the proposed LICENSE copyright holder and text for final distribution; verify ownership obligations.
 - [ ] Approve any data, numerical aggregates, figures or binary/environment redistribution and applicable third-party notices.
 - [ ] Resolve original-history credential remediation and external copies separately; no rotation or rewrite is performed.
 - [ ] Approve any collaborators, visibility change, public presentation/release or later merge/branch deletion.
