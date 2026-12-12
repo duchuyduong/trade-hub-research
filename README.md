@@ -88,27 +88,25 @@ or guarantees execution at historical auction prices. See
 [research methodology](docs/research.md), [lifecycle contract](docs/lifecycle.md),
 and [historical data contract](docs/data-migration.md).
 
-## Research evidence and limitations
+## Research scope and evidence
 
-- The separate Kenneth French 12-industry study is **exploratory**, using
-  historical research portfolios rather than executable constituent shares.
-  Its used holdout found no supported positive incremental FIP effect.
-- A historical MariaDB recovery validated **17,903,193** raw daily observations,
-  but the frozen 20-track primary cohort has unresolved issuer/corporate-action
-  discrepancies. **All 126 primary accounts remain blocked before performance
-  evaluation.** No selected securities were removed or replaced.
-- A distinct six-stock, survivor-conditioned sensitivity study completed privately
-  with a negative, statistically uncertain incremental FIP finding. It cannot establish broad-universe alpha. Numerical results and raw/daily
-  datasets are withheld pending redistribution review.
-- Historical security identities, full noncash distributions, point-in-time
-  universe membership, filing availability, borrowing and realistic execution
-  remain data-dependent research gates.
+The independently reproduced industry-portfolio study and the separate
+survivor-conditioned equity sensitivity are exploratory research exercises.
+Neither establishes an investable strategy or a positive incremental FIP effect.
 
-See [release review](docs/release/pr6-review.md),
-[research status](docs/release/research-status.md),
-[frozen research protocol](docs/historical-equity-protocol.md) and
-[release checklist](docs/release-checklist.md). Every conclusion is conditional
-on the documented information set and model assumptions.
+The historical equity recovery includes read-only provenance and data-quality
+controls. The original predeclared stock study is **not presented as performance
+evidence**, because some historical issuer identities and corporate-action
+entitlements remain unauthenticated. Its fixed selection and acceptance
+decisions are retained in the detailed [research status](docs/release/research-status.md)
+and [machine-readable registry](release/blocked-primary.json).
+
+Historical membership, original filing availability, noncash distributions,
+borrow and executable prices require independent evidence before stronger
+empirical conclusions are warranted. Raw provider data and private daily
+outputs are not redistributed. See the [original protocol](docs/historical-equity-protocol.md),
+[release review](docs/release/pr6-review.md) and
+[publication criteria](docs/release-checklist.md) for the full evidence boundary.
 
 ## Data, contributions and licence
 
