@@ -25,3 +25,7 @@ This distribution references the packages by name and hash only. It contains no 
 Academic equations and research designs are cited in [the mathematical specification](docs/mathematics.md). References are links and bibliographic attribution, not copied papers or an exact-replication claim. Provider datasets and empirical aggregate rights are separate from code licences.
 
 Primary references checked during review: [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository), [Python packaging licence metadata guidance](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/), [Hypothesis licence](https://raw.githubusercontent.com/HypothesisWorks/hypothesis/master/LICENSE.txt), and [Backtrader licence](https://raw.githubusercontent.com/mementum/backtrader/master/LICENSE). No licence text is reproduced here.
+
+## Optional comparison environment
+
+The [Backtrader guide](docs/backtrader.md) records the isolated wheel, hash and GPLv3+ boundary. The standalone consumer is original MIT source outside both Python distributions. The optional external interpreter and Backtrader are excluded from the 82-distribution core lock. The Alpaca adapter uses standard-library HTTP and references an external service. No SDK, feed rights or brokerage account access is included.

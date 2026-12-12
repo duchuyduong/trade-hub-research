@@ -1907,5 +1907,12 @@
         }
       ]
     }
-  ]
+  ],
+  "separate_comparison_environment": {
+    "name": "backtrader",
+    "version": "1.9.78.123",
+    "license": "GPL-3.0-or-later",
+    "wheel_sha256": "9a07a516b0de9155539a35c56e9404d8711dd7020b3d37b30495e83e1b9d5dfd",
+    "bundled": false
+  }
 }
