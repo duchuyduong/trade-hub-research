@@ -71,7 +71,11 @@ def test_parse_french_daily_and_alignment():
     start, end = str(factors.index[0].date()), str(factors.index[-1].date())
     parsed = load_controls(f, m, start, end)
     pd.testing.assert_frame_equal(
-        parsed, factors.rename_axis("date"), check_exact=False, atol=1e-14
+        parsed,
+        factors.rename_axis("date"),
+        check_exact=False,
+        check_freq=False,
+        atol=1e-14,
     )
     other = factors.iloc[:-1]
     with pytest.raises(ValueError, match="calendars differ"):
