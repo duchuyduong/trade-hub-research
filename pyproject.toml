@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trade-hub-research"
-version = "0.4.0rc1"
-description = "Auditable offline quantitative equity strategy research"
+version = "0.5.0rc1"
+description = "Quantitative equity research, session simulation and paper trading"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]

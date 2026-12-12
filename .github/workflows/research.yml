@@ -32,6 +32,9 @@ jobs:
           python -m pip install --no-deps --no-build-isolation -e .
       - name: Static and security checks
         run: |
+          python -m ruff check interop
+          python -m ruff format --check interop
+          python -m bandit -r interop -q
           python -m ruff check trade_hub tests_research scripts
           python -m ruff format --check trade_hub tests_research scripts
           python -m mypy trade_hub scripts
@@ -45,6 +48,15 @@ jobs:
         run: python -m pytest -q --cov=trade_hub --cov-report=term-missing --junitxml=results-tests.xml
       - name: Build candidate distributions
         run: python -m build --no-isolation
+      - name: Check installed wheel and local paper replay outside checkout
+        run: |
+          python -m pip install --no-index --no-deps --force-reinstall dist/*.whl
+          python -I scripts/verify_distribution.py "$GITHUB_WORKSPACE"
+          cd "$RUNNER_TEMP"
+          trade-hub-paper demo paper.sqlite --output demo > first.txt
+          trade-hub-paper replay paper.sqlite --output replay > second.txt
+          cmp first.txt second.txt
+          diff -r demo replay
       - name: Fixed, rolling and lifecycle mechanical experiments
         run: |
           python -m trade_hub.research --synthetic --walk-forward --output results/ci-fixed

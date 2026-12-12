@@ -14,17 +14,17 @@
     },
     {
       "path": ".github/workflows/research.yml",
-      "sha256": "56b877c53e6941feb2cebcd47a159ac030685c6d5f29d1dad0cd37d1153036ff",
+      "sha256": "dfaa58f94c35cf9bfa0deceba479257e88299f67f37b7cbd3405fd316ff54a55",
       "classification": "ci_or_verification",
       "source_sha256": "bc7fabe8b5e0bb231c2a80abf537c9335a9e291d41637286006ce94975f61ede",
-      "origin": "reviewed release change from baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": ".gitignore",
-      "sha256": "b9f1ee8a453257e474bd5ceadf8afd542ad2837730959962716ce91c170afd94",
+      "sha256": "bc5e05e41b3c3a6b4c85073c3d8f49eb3ac66f47d77f4a2760a67ffd7bb28fab",
       "classification": "metadata_or_configuration",
       "source_sha256": "b9f1ee8a453257e474bd5ceadf8afd542ad2837730959962716ce91c170afd94",
-      "origin": "byte-identical baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -49,17 +49,17 @@
     },
     {
       "path": "README.md",
-      "sha256": "0d44fd217d81deb12fb69728fef6af0eb188a1e59632e22bfbfe9766db3ad061",
+      "sha256": "71fa90f6d54a03d73c6ea1e1bd0a8237d42ddde485452ceb688980c5f6868f9b",
       "classification": "protocol_or_documentation",
       "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
-      "origin": "Reviewed concise front-page research scope; full methodology and blocked-account records retained unchanged"
+      "origin": "first-party platform revision"
     },
     {
       "path": "SECURITY.md",
-      "sha256": "b6b84079e2962f483ea5a1572367cf2915be0337091a53b15ecf9b047afb70d2",
+      "sha256": "52d41d2b0c509b23b2e24e848bd84f1b7cb328850e7b2cfdef398e46e2db85c0",
       "classification": "protocol_or_documentation",
       "source_sha256": "f9c68f68f6573cdf2ae076aabf499896043c70df0852dd4d5adc9d5bf9407dc7",
-      "origin": "reviewed release change from baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -73,6 +73,12 @@
       "classification": "metadata_or_configuration",
       "source_sha256": "c8a48f52fbb1360ea2d1dd257c30d82ee427ce079165d598f6e887ee1cd67b2c",
       "origin": "byte-identical baseline"
+    },
+    {
+      "path": "docs/architecture.md",
+      "classification": "protocol_or_documentation",
+      "origin": "first-party platform revision",
+      "sha256": "c7ea6dd52c23660409c9c84de66933bb6f70cb31643b7ecfd200fa125fa61a86"
     },
     {
       "path": "docs/backtrader.md",
@@ -122,10 +128,10 @@
     },
     {
       "path": "docs/licensing.md",
-      "sha256": "35ac96b4e5e07d5b0d703426a9c11646a088292c1863fe1bff963ccb1919cac6",
+      "sha256": "0eec9eb7b32cc63a7332c6a5f656629714aa65aed1bca8d002744cb51b5c08c3",
       "classification": "protocol_or_documentation",
       "source_sha256": "dade7a3032d7d05736622b0057e515550e6947b3a02307c0e9c108be45453927",
-      "origin": "reviewed release change from baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": "docs/lifecycle.md",
@@ -136,10 +142,10 @@
     },
     {
       "path": "docs/mathematics.md",
-      "sha256": "cbd30dbea887b99842fdc20c80e9bed8ba114989ada3222ee0bacaa60a2eeec6",
+      "sha256": "140c848102dc3a427caf1176a9ddd8bf1d5f390a463739fca5d4a249018bf735",
       "classification": "protocol_or_documentation",
       "source_sha256": "5290f2990b5da5caf55ccf544a5076cf6acff4b22e84ea5bcfecc51612587fb0",
-      "origin": "reviewed release change from baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": "docs/paper.md",
@@ -156,10 +162,10 @@
     },
     {
       "path": "docs/release-checklist.md",
-      "sha256": "e8e12e39ea9e5ce4ec37da781860f75e33706ed636280edb1a5b7f67e929ae9a",
+      "sha256": "90d7d6198e85c32c58d6aa4fbd1045458145d018c82d06a72d22368b382c13b3",
       "classification": "protocol_or_documentation",
       "source_sha256": "ec0a40f2798221397e1ec7a5a669a4496f5667607b831ba807da249435c5e686",
-      "origin": "reviewed release change from baseline"
+      "origin": "first-party platform revision"
     },
     {
       "path": "docs/release/pr6-review.md",
@@ -181,9 +187,9 @@
     },
     {
       "path": "docs/release/verification.md",
-      "sha256": "0adcfad25234ae3bd2f32aa9e1b6e0488836cb638a9d285a89b05ea06b67bb29",
+      "sha256": "bc1028eaf39f4b963236ef2545fc689a2d0d5ccbd69057c8ef555ea5a3053c10",
       "classification": "protocol_or_documentation",
-      "origin": "reviewed release revision"
+      "origin": "first-party platform revision"
     },
     {
       "path": "docs/research.md",
@@ -194,16 +200,16 @@
     },
     {
       "path": "docs/strategy-reference.md",
-      "sha256": "92674f86a15a699a6b8d3e39eccacf8f154f300c158a8a1e0a84cc391d5842b1",
+      "sha256": "d8ff1d0e9d11b6d031c8d49572733ede4fe35e0e58fce7fc772385530b2b919c",
       "classification": "first_party_code_or_documentation",
       "source_sha256": null,
-      "origin": "reviewed release revision"
+      "origin": "first-party platform revision"
     },
     {
       "path": "interop/check_comparison.py",
       "classification": "ci_or_verification",
       "origin": "first-party platform revision",
-      "sha256": "6a9d780f5940ab523b42da5c9c1dd20c3c89eeada2d9e4bc43e0bf73e608070e"
+      "sha256": "096752c30a39a10e8fc88df5462ea8f175be5b36b95dd870f1088b9da31b2fd3"
     },
     {
       "path": "interop/run_comparison.py",
@@ -213,7 +219,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "d14e50b6bc5d9ea50dd389f5dc3ba225fb4e177dc3908bf0dcf2451904cde667",
+      "sha256": "ca0220711fb17ce61a0325f06392398802b0c3afaba7cfb3e45bdf2a8a2f54e6",
       "classification": "metadata_or_configuration",
       "source_sha256": "833169c7b8e03211ad51a72f347acd76d3f5fe6bc3681f53b13b257fc2bf9d95",
       "origin": "first-party platform revision"
@@ -271,6 +277,12 @@
       "sha256": "8d5a5d6abe24a20c4f16a016f6dd8efb5f7129825c80a1899dd5eeb2055181f1",
       "classification": "ci_or_verification",
       "origin": "new candidate-specific reviewed file"
+    },
+    {
+      "path": "scripts/verify_distribution.py",
+      "classification": "ci_or_verification",
+      "origin": "first-party platform revision",
+      "sha256": "a9921752ce045d864d8c95bac9045f156e0c16078a6d022e1df34c5de67457df"
     },
     {
       "path": "tests_research/quality_fixtures.py",

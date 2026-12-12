@@ -238,3 +238,9 @@ Sloan (1996) and Hirshleifer et al. (2004) for accrual signals;
 Bailey et al. (2017) for selection/overfitting considerations.
 Further references and implementation limitations appear in
 [mathematics.md](mathematics.md).
+
+## Paper strategy bridge
+
+[Decision and planning](../trade_hub/trading/strategy.py) reuse all fourteen price definitions with the same session counts, sign conventions, ties and optimisation routines. A local account selects one Strategy and an allocation fraction (default 0.9). For either filing signal set proxy to sta or snoa, supply normalised filing vintages and use a momentum scheduling specification with holdings 5 and rebalance 21. The proxy replaces the price score. The local bridge waits for two complete closes for buy-and-hold and filings, and L+s+1 otherwise. Rebalancing starts at the first eligible decision. Halts and universe changes reset the complete history window. This deliberately differs from lifecycle per-name eligibility and capacity screens.
+
+At decision time the planner cancels prior working targets, sizes signed shares from current equity and marks, and submits sells before buys. It never assumes an unfilled sale creates cash. An individual rejected leg can leave an asymmetric allocation. Short orders require both explicit account permission and current availability. Inspect event receipts instead of assuming target weights were attained.

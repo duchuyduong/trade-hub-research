@@ -6,10 +6,10 @@ Trade Hub Research is a typed Python framework for studying cross-sectional mome
 information discreteness, short-horizon reversal, risk-based portfolio construction,
 and accounting-based signals under explicit data-availability and execution assumptions.
 It separates signals, portfolio accounting, market-data quality, statistical inference,
-and experimental acceptance. The project is a **research framework**, not a brokerage
-system or a claim of investable returns.
+and experimental acceptance. A persistent local paper account converts targets into simulated share orders.
+A separate opt-in adapter supports restricted Alpaca paper orders. Live routing is absent.
 
-**Release candidate:** `0.4.0rc1` | **Python:** 3.11-3.13 |
+**Release candidate:** `0.5.0rc1` | **Python:** 3.11-3.13 |
 **License:** [MIT](LICENSE) for first-party software and documentation |
 **Validation:** [Workflow runs](https://github.com/duchuyduong/trade-hub-research/actions/workflows/research.yml)
 
@@ -17,6 +17,12 @@ system or a claim of investable returns.
 
 | Start here | What it establishes |
 | --- | --- |
+| [Architecture and decisions](docs/architecture.md) | Module boundaries and data flow |
+| [Acquisition](docs/provider.md) | Scheduled snapshots, restart checkpoints and missing sessions |
+| [Session engine and risk](docs/execution.md) | Raw shares, partial fills, limits, stops and account identities |
+| [Paper CLI](docs/paper.md) | Replay, trade ledger, operational controls and reports |
+| [Broker boundary](docs/broker.md) | Dedicated paper account, reconciliation and unresolved order handling |
+| [Optional comparison](docs/backtrader.md) | Separate Backtrader interpreter and matched artificial experiments |
 | [Strategy reference](docs/strategy-reference.md) | All 14 price rules, two accounting proxies, signal equations, parameters and allocation rules |
 | [Mathematical specification](docs/mathematics.md) | Causal information sets, self-financing portfolios, shrinkage and risk budgeting, statistical inference |
 | [Simulation engine](trade_hub/research/engine.py) | Decision-time target weights, next-close execution and exact transaction-fee accounting |
@@ -62,6 +68,22 @@ already exist.
 The original release candidate passed **211 maintained tests** on Python 3.11,
 3.12 and 3.13 (85.05% combined statement/branch coverage). For later revisions, match the commit to its workflow run and inspect the test and coverage summaries in each matrix job.
 
+## Run a local paper session
+
+After installation, run this artificial example without any API credentials.
+
+```sh
+work=$(mktemp -d)
+trade-hub-paper demo "$work/account.db" --output "$work/first"
+trade-hub-paper inspect "$work/account.db"
+trade-hub-paper replay "$work/account.db" --output "$work/second"
+diff -r "$work/first" "$work/second"
+```
+
+Inspect transactions.csv for a next-session partial fill and its completion.
+The replay verifies each stored receipt without transmitting orders. The external
+paper adapter has offline contract tests only. No brokerage account is required.
+
 ## Architecture at a glance
 
 ```text
@@ -80,7 +102,7 @@ Validated inputs --> Causal signals --> Portfolio allocation --> Simulation
                 blocked studies and failed runs
 ```
 
-Two simulators have **different contracts**: the fixed-panel engine consumes a
+The two original research simulators retain **different contracts**. The fixed-panel engine consumes a
 complete total-return wealth index and trades hypothetical fractional units;
 the lifecycle engine requires explicitly supplied states, membership, borrow,
 liquidity and terminal-event information. Neither models a complete prime broker
@@ -118,7 +140,7 @@ research outputs, or the development repository's historical Git objects.
 The first-party source and documentation are offered under the
 [MIT License](LICENSE). Dependencies and third-party datasets retain their own
 licences and usage restrictions; see [third-party notices](THIRD_PARTY_NOTICES.md)
-and [licensing scope](docs/licensing.md). Version 0.4.0rc1 is a source-only software prerelease. No live execution is supported.
+and [licensing scope](docs/licensing.md). Version 0.5.0rc1 is a source-only software prerelease. No live execution is supported.
 
 [Contribution guide](CONTRIBUTING.md) | [Security](SECURITY.md) |
 [Publication policy](docs/release/transfer.md)

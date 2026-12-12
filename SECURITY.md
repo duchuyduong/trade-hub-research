@@ -9,3 +9,7 @@ Acceptance v2 rechecks exact prices/liquidity, parent comparison files, role and
 The original private history remains elsewhere and has unresolved exposure findings. It is not copied, remediated, rotated or made safe by this fresh repository. Run the project publication scanner on the current tree and full new history, and Gitleaks with redaction on all commits. Never suppress a real finding to make a release pass. Verify a single new root with no original parent/alternates, and re-scan all later commits.
 
 A clean scan is evidence within stated detector coverage, not proof of absent secrets or permission to publish. The owner authorised MIT for first-party materials and conditional publication of this source release only. Data rights and collaborator access remain separate. The precise file allowlist is [here](release/allowlist.json); [the release checklist](docs/release-checklist.md) distinguishes software acceptance from blocked empirical work.
+
+## Paper execution
+
+Keep journals, account IDs, quote payloads and reports outside the checkout. Default commands have no broker transport. The optional [paper gateway](docs/broker.md) requires an explicit environment opt-in and dedicated paper credentials. Never substitute a live key. Use a single private operator and a backed-up persistent journal. Do not retry an uncertain submission, delete the journal to clear a lock or infer cancellation from a transport response. Verify the broker's own order history before recovery. CI uses in-process artificial responses only.
