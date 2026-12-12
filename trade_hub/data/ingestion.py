@@ -13,6 +13,7 @@ import io
 import json
 import math
 import os
+import secrets
 import sqlite3
 import time
 from collections.abc import Awaitable, Callable, Iterable
@@ -259,10 +260,15 @@ class Provider:
         attempts: int = 3,
         timeout: float = 30.0,
         transport: Transport = default_transport,
+        max_backoff: float = 30,
+        jitter: float = 0.25,
     ) -> None:
         if (
             type(concurrency) is not int
             or type(attempts) is not int
+            or not math.isfinite(max_backoff)
+            or max_backoff <= 0
+            or not 0 <= jitter <= 1
             or not api_key
             or not math.isfinite(requests_per_minute)
             or requests_per_minute <= 0
@@ -272,6 +278,8 @@ class Provider:
             or timeout <= 0
         ):
             raise ValueError("invalid provider configuration")
+        self._backoff = max_backoff
+        self._jitter = jitter
         self._key = api_key
         self._interval = 60 / requests_per_minute
         self._sem = asyncio.Semaphore(concurrency)
@@ -316,7 +324,10 @@ class Provider:
             except RetryableError:
                 if attempt + 1 == self._attempts:
                     raise
-                await asyncio.sleep(min(30, 2**attempt))
+                delay = min(self._backoff, 2**attempt)
+                await asyncio.sleep(
+                    delay * (1 - self._jitter * secrets.randbelow(1001) / 1000)
+                )
         raise AssertionError("unreachable retry state")
 
     async def fetch_many(self, requests: Iterable[Request]) -> list[Snapshot]:

@@ -212,3 +212,56 @@ def test_listings_preserve_delisted_and_nonstock_records():
     )
     assert result[0].delisting_date is not None and result[1].asset_type == "ETF"
     assert result[1].delisting_date is None
+
+
+def test_scheduled_restart_and_calendar_export(tmp_path):
+    from datetime import date
+
+    import pandas as pd
+
+    from trade_hub.data.batches import acquire, export_sessions, schedule
+
+    daily = Request("TIME_SERIES_DAILY_ADJUSTED", "A")
+    overview = Request("OVERVIEW", "A")
+    seen = []
+
+    class Fake:
+        async def fetch_many(self, requests):
+            seen.extend(requests)
+            if len(seen) == 2:
+                raise TimeoutError
+            return [
+                Snapshot(
+                    r,
+                    stamp(2),
+                    payload()
+                    if r == overview
+                    else json.dumps(
+                        {"Time Series (Daily)": {"2024-01-01": bar_fields()}}
+                    ).encode(),
+                )
+                for r in requests
+            ]
+
+    store = SnapshotStore(tmp_path / "raw.sqlite")
+    with pytest.raises(TimeoutError):
+        asyncio.run(acquire(Fake(), store, [daily, overview], stamp(1), batch_size=1))
+    asyncio.run(schedule(Fake(), store, [daily, overview, overview], [stamp(1)]))
+    assert seen == [daily, overview, overview]
+    out = tmp_path / "output"
+    assert export_sessions(
+        store, daily, stamp(3), [date(2024, 1, i) for i in (1, 2)], out
+    ) == [date(2024, 1, 2)]
+    assert pd.read_parquet(out / "bars.parquet").split.tolist() == [2]
+    assert (
+        json.loads((out / "manifest.json").read_text())["source_sha256"]
+        == store.as_of(daily, stamp(2)).digest
+    )
+    with pytest.raises(ValueError):
+        asyncio.run(schedule(Fake(), store, [daily], [stamp(2), stamp(1)]))
+    with pytest.raises(ValueError):
+        asyncio.run(acquire(Fake(), store, [daily], stamp(1), batch_size=0))
+    with pytest.raises(ValueError):
+        export_sessions(store, daily, stamp(1), [date(2024, 1, 1)], out)
+    with pytest.raises(ValueError):
+        export_sessions(store, daily, stamp(1), [], out)
