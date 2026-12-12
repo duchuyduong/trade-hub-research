@@ -17,6 +17,7 @@ A separate opt-in adapter supports restricted Alpaca paper orders. Live routing 
 
 | Start here | What it establishes |
 | --- | --- |
+| [Research note: evidence-gated FIP](docs/research-note.md) | Hypothesis, self-financing proof, corporate-action non-identifiability, findings and limitations |
 | [Architecture and decisions](docs/architecture.md) | Module boundaries and data flow |
 | [Acquisition](docs/provider.md) | Scheduled snapshots, restart checkpoints and missing sessions |
 | [Session engine and risk](docs/execution.md) | Raw shares, partial fills, limits, stops and account identities |

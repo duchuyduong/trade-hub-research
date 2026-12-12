@@ -212,9 +212,10 @@ def test_complete_frozen_runner_and_no_selection(tmp_path: Path, monkeypatch):
     assert manifest["new_confirmation_sample"] is False
     assert manifest["status"] == "complete"
     assert len(manifest["daily_input_sha256"]) == 84
-    assert manifest["original_ff3_archive_sha256"] == hashlib.sha256(
-        three.read_bytes()
-    ).hexdigest()
+    assert (
+        manifest["original_ff3_archive_sha256"]
+        == hashlib.sha256(three.read_bytes()).hexdigest()
+    )
     with pytest.raises(FileExistsError):
         run_attribution(study, three, five, mom, output)
     three.write_bytes(b"changed-factors")

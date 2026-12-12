@@ -14,10 +14,10 @@
     },
     {
       "path": ".github/workflows/research.yml",
-      "sha256": "995fae6ee12af99df4bddc27b44fe1789368bc2d9bced652eadd868f15ca43b6",
+      "sha256": "dfaa58f94c35cf9bfa0deceba479257e88299f67f37b7cbd3405fd316ff54a55",
       "classification": "ci_or_verification",
       "source_sha256": "bc7fabe8b5e0bb231c2a80abf537c9335a9e291d41637286006ce94975f61ede",
-      "origin": "first-party platform revision"
+      "origin": "reviewer-facing research validity and proven numerical source correction"
     },
     {
       "path": ".gitignore",
@@ -49,10 +49,10 @@
     },
     {
       "path": "README.md",
-      "sha256": "209380491a4be94689d0f5fd99ce989b6b231ec203755065a9529547b7668d26",
+      "sha256": "becc900861c77309878630837dfa27fa4655318eefceebc4fb79e7d7db212090",
       "classification": "protocol_or_documentation",
       "source_sha256": "4976164956c876215fe61812dd79a66ae31a41f185fa623e2abf22e21c0477a0",
-      "origin": "source-separated FF3 scientific-validity correction and independent tests"
+      "origin": "reviewer-facing research validity and proven numerical source correction"
     },
     {
       "path": "SECURITY.md",
@@ -199,11 +199,18 @@
       "origin": "first-party platform revision"
     },
     {
+      "path": "docs/research-note.md",
+      "sha256": "8835a867a7bfa9b9604f63c356fb317abea18ceffac6b470ee1005c334933013",
+      "classification": "protocol_or_documentation",
+      "source_sha256": "8835a867a7bfa9b9604f63c356fb317abea18ceffac6b470ee1005c334933013",
+      "origin": "first-party research synthesis; qualitative empirical findings and evidence-gated analysis"
+    },
+    {
       "path": "docs/research.md",
-      "sha256": "94d33c71479f1cb374d757364f0686bedcef3634114a497c74139fb86a905829",
+      "sha256": "3ee7b3fb7f6239e81529bc168d7898ab1c6f1fce1749faa2ee780f5d334e9c4b",
       "classification": "protocol_or_documentation",
       "source_sha256": "0b4acdfe59dc78dc8868c07973061bb0da1a9ab1c70ae34869e9ffe20914fca1",
-      "origin": "reviewed release change from baseline"
+      "origin": "reviewer-facing research validity and proven numerical source correction"
     },
     {
       "path": "docs/strategy-reference.md",
@@ -345,10 +352,10 @@
     },
     {
       "path": "tests_research/test_extended_factors.py",
-      "sha256": "c9e0eff647a7cd6d69b7446fc7b6486316309d355b4a4e2284c9b06d6589aa81",
+      "sha256": "fc17969d6f142dbbe533d551e3ca92ddeef3a72e5a43134b89ebcb08646e91b6",
       "classification": "artificial_tests",
       "source_sha256": "c46109674451b1c5c9f2d816497c02ad68278ac7254f3d89e568f442ed18b3ec",
-      "origin": "source-separated FF3 scientific-validity correction and independent tests"
+      "origin": "reviewer-facing research validity and proven numerical source correction"
     },
     {
       "path": "tests_research/test_factor_model.py",

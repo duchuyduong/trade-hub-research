@@ -50,3 +50,7 @@ Additional incremental FIP-versus-momentum paired comparisons are reported separ
 ## Independent mathematical and engineering specification
 
 [Mathematics and literature mapping](mathematics.md) defines signal windows/filters, self-financing roots, lifecycle sizing differences, shrinkage/ERC/beta constraints, accrual proxies and inferential limits. [The audit](release/pr6-review.md) distinguishes prior evidence from independently reproduced checks. Experiment receipts are written before execution, retain failure status and exception type without sensitive messages, and become complete only after their scoped outputs succeed. Optional factor analysis has its own receipt. The original parameter grid and used industry holdout are unchanged.
+
+For a standalone mathematical and empirical interpretation, see the
+[research note](research-note.md), including why the primary historical-stock
+study remains blocked by missing economic entitlements.
