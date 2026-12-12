@@ -35,7 +35,7 @@ trade-hub-recover = "trade_hub.data.recovery:main"
 trade-hub-equity = "trade_hub.research.equity.study:main"
 
 [tool.setuptools.packages.find]
-include = ["trade_hub", "trade_hub.research*", "trade_hub.data*"]
+include = ["trade_hub", "trade_hub.research*", "trade_hub.data*", "trade_hub.trading*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests_research"]
