@@ -65,8 +65,11 @@ with reproducibility identifiers. **Synthetic experiments validate mechanics onl
 not economic profitability. Re-run with a *new* output directory if prior results
 already exist.
 
-The original release candidate passed **211 maintained tests** on Python 3.11,
-3.12 and 3.13 (85.05% combined statement/branch coverage). For later revisions, match the commit to its workflow run and inspect the test and coverage summaries in each matrix job.
+The **0.5.0rc1** software candidate passed **272 maintained tests** on each of
+Python 3.11, 3.12 and 3.13, with **87.23% combined coverage**. These are
+software-verification results, not evidence of historical investment performance.
+For the final release, verify that its exact commit passed all four jobs in
+[GitHub Actions](https://github.com/duchuyduong/trade-hub-research/actions/workflows/research.yml).
 
 ## Run a local paper session
 
