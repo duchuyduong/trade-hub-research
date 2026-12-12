@@ -27,6 +27,7 @@ Repository = "https://github.com/duchuyduong/trade-hub-research"
 Documentation = "https://github.com/duchuyduong/trade-hub-research/blob/main/docs/strategy-reference.md"
 
 [project.scripts]
+trade-hub-paper = "trade_hub.trading.__main__:main"
 trade-hub-research = "trade_hub.research.__main__:main"
 trade-hub-ingest = "trade_hub.data.__main__:main"
 trade-hub-lifecycle = "trade_hub.research.lifecycle:main"
