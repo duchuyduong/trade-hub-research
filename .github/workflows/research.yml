@@ -30,11 +30,6 @@ jobs:
         run: |
           python -m pip install --require-hashes -r requirements-research.lock
           python -m pip install --no-deps --no-build-isolation -e .
-      - name: Candidate factor extension diagnostics (temporary)
-        run: |
-          python -m ruff format --diff trade_hub/research/extended_factors.py tests_research/test_extended_factors.py || true
-          python -m mypy trade_hub scripts || true
-          python -m pytest -q tests_research/test_extended_factors.py || true
       - name: Static and security checks
         run: |
           python -m ruff check interop

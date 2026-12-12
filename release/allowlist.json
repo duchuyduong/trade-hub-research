@@ -14,7 +14,7 @@
     },
     {
       "path": ".github/workflows/research.yml",
-      "sha256": "95eb2aa9da9cf3e3047fc73de87ae8a41d61580abd22c1e9c60457a0c080cf2d",
+      "sha256": "dfaa58f94c35cf9bfa0deceba479257e88299f67f37b7cbd3405fd316ff54a55",
       "classification": "ci_or_verification",
       "source_sha256": "bc7fabe8b5e0bb231c2a80abf537c9335a9e291d41637286006ce94975f61ede",
       "origin": "first-party platform revision"
@@ -345,9 +345,9 @@
     },
     {
       "path": "tests_research/test_extended_factors.py",
-      "sha256": "c58b5f2785d810d72f72ca0f5089eb1e4e60758ff62764993668ed0e17995a1b",
+      "sha256": "8827d9ae785f9a28f04a1b0eb6894614cafd8d3fb3bcc6037e309c0160eb61cd",
       "classification": "artificial_tests",
-      "source_sha256": "c58b5f2785d810d72f72ca0f5089eb1e4e60758ff62764993668ed0e17995a1b",
+      "source_sha256": "8827d9ae785f9a28f04a1b0eb6894614cafd8d3fb3bcc6037e309c0160eb61cd",
       "origin": "new first-party exploratory factor-attribution implementation and tests"
     },
     {
@@ -579,9 +579,9 @@
     },
     {
       "path": "trade_hub/research/extended_factors.py",
-      "sha256": "3c13aeea2fe3b0e57fe0d37d97c860183d960d648102c29e4b9a2c4dd0164d52",
+      "sha256": "05059c22c85a0b83c79d06eaf31af0f948582f9b089f3d212ab69e164ffd4f5c",
       "classification": "source",
-      "source_sha256": "3c13aeea2fe3b0e57fe0d37d97c860183d960d648102c29e4b9a2c4dd0164d52",
+      "source_sha256": "05059c22c85a0b83c79d06eaf31af0f948582f9b089f3d212ab69e164ffd4f5c",
       "origin": "new first-party exploratory factor-attribution implementation and tests"
     },
     {

@@ -55,9 +55,8 @@ def sample(n: int = 160) -> tuple[pd.DataFrame, pd.Series]:
     noise = rng.normal(0, 0.002, n)
     returns = pd.Series(
         0.00024
-        + factors[[*FIVE, "Mom"]].to_numpy() @ np.array(
-            [0.8, 0.1, -0.2, 0.25, 0.17, 0.65]
-        )
+        + factors[[*FIVE, "Mom"]].to_numpy()
+        @ np.array([0.8, 0.1, -0.2, 0.25, 0.17, 0.65])
         + factors["RF"].to_numpy()
         + noise,
         index=index,
@@ -71,7 +70,9 @@ def test_parse_french_daily_and_alignment():
     m = zipped(("Mom",), factors[["Mom"]])
     start, end = str(factors.index[0].date()), str(factors.index[-1].date())
     parsed = load_controls(f, m, start, end)
-    pd.testing.assert_frame_equal(parsed, factors, check_exact=False, atol=1e-14)
+    pd.testing.assert_frame_equal(
+        parsed, factors.rename_axis("date"), check_exact=False, atol=1e-14
+    )
     other = factors.iloc[:-1]
     with pytest.raises(ValueError, match="calendars differ"):
         load_controls(f, zipped(("Mom",), other[["Mom"]]), start, end)
@@ -114,9 +115,7 @@ def test_factor_attribution_against_statsmodels(model, spread):
     reference = sm.OLS(y, x).fit()
     covariance = cov_hac(reference, nlags=5, use_correction=True)
     assert result["nobs"] == len(f)
-    assert result["annual_alpha"] == pytest.approx(
-        reference.params[0] * 252, abs=1e-10
-    )
+    assert result["annual_alpha"] == pytest.approx(reference.params[0] * 252, abs=1e-10)
     assert result["annual_alpha_se_hac"] == pytest.approx(
         np.sqrt(covariance[0, 0]) * 252, abs=1e-10
     )
@@ -175,9 +174,7 @@ def test_complete_frozen_runner_and_no_selection(tmp_path: Path, monkeypatch):
     factors, response = sample(75)
     study = tmp_path / "study"
     write_experiment(study, factors, response)
-    monkeypatch.setattr(
-        extension, "load_controls", lambda _five, _mom: factors
-    )
+    monkeypatch.setattr(extension, "load_controls", lambda _five, _mom: factors)
     five = tmp_path / "five.zip"
     mom = tmp_path / "mom.zip"
     five.write_bytes(b"offline-five-fixture")

@@ -56,8 +56,7 @@ def parse_daily_french(
         (
             i
             for i, line in enumerate(lines)
-            if [s.strip() for s in next(csv.reader([line]), [])]
-            == ["", *names]
+            if [s.strip() for s in next(csv.reader([line]), [])] == ["", *names]
         ),
         None,
     )
@@ -84,7 +83,9 @@ def parse_daily_french(
         or result.index[-1] < pd.Timestamp(end) - pd.Timedelta(days=7)
     ):
         raise ValueError("missing date coverage or duplicate dates")
-    result = result.loc[start:end].astype(float)
+    result = result.loc[
+        (result.index >= pd.Timestamp(start)) & (result.index <= pd.Timestamp(end))
+    ].astype(float)
     if (
         result.empty
         or result.isin([-99.99, -999]).any().any()
@@ -201,14 +202,14 @@ def run_attribution(
     summary = pd.read_csv(study / "summary.csv")
     if not {"phase", "trade_bps", "strategy"}.issubset(summary.columns):
         raise ValueError("invalid study summary")
-    expected = {
+    expected: set[tuple[str, float, str]] = {
         (phase, cost, item.kind)
         for phase in PHASES
         for cost in COSTS
         for item in strategies()
     }
     actual = [
-        (str(row.phase), float(row.trade_bps), str(row.strategy))
+        (str(row.phase), float(str(row.trade_bps)), str(row.strategy))
         for row in summary.itertuples(index=False)
     ]
     if len(actual) != len(expected) or set(actual) != expected:
@@ -223,10 +224,10 @@ def run_attribution(
         path = study / relative
         raw = path.read_bytes()
         hashes[relative.as_posix()] = hashlib.sha256(raw).hexdigest()
-        daily = pd.read_csv(path, index_col="date", parse_dates=True)
-        if "return" not in daily:
+        account_frame = pd.read_csv(path, index_col="date", parse_dates=True)
+        if "return" not in account_frame:
             raise ValueError("account has no daily return")
-        returns = daily["return"].astype(float)
+        returns = account_frame["return"].astype(float)
         if (
             not isinstance(returns.index, pd.DatetimeIndex)
             or not returns.index.is_unique
@@ -252,25 +253,25 @@ def run_attribution(
     }
     with experiment_record(output, plan):
         rows: list[dict[str, object]] = []
-        for (phase, cost, name), daily in sorted(accounts.items()):
-            aligned = controls.loc[daily.index]
+        for (phase, cost, name), account_returns in sorted(accounts.items()):
+            aligned = controls.loc[account_returns.index]
             common: dict[str, object] = {
                 "phase": phase,
                 "trade_bps": cost,
                 "strategy": name,
             }
             for model in MODELS:
-                rows.append({**common, **attribute(daily, aligned, model)})
+                rows.append({**common, **attribute(account_returns, aligned, model)})
             if name in CONTRASTS:
                 benchmark = accounts[(phase, cost, "momentum")]
-                if not daily.index.equals(benchmark.index):
+                if not account_returns.index.equals(benchmark.index):
                     raise ValueError("paired strategies use different sessions")
                 rows.append(
                     {
                         **common,
                         "comparator": "momentum",
                         **attribute(
-                            daily - benchmark,
+                            account_returns - benchmark,
                             aligned,
                             "ff5_mom",
                             spread=True,
