@@ -25,7 +25,7 @@ After the frozen study, run `python -m trade_hub.research.robustness --study res
 
 ## Post-hoc momentum-adjusted factor sensitivity
 
-An optional [FF3, FF5 and FF5-plus-momentum attribution extension](factor-attribution.md)
+An optional [traditional FF3, FF5-subset, FF5 and FF5-plus-momentum attribution extension](factor-attribution.md)
 examines all existing accounts and both predeclared FIP-minus-momentum
 contrasts. It checks exact session alignment and archive identities; its
 statistical tests are verified against statsmodels. Both original phases

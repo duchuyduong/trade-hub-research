@@ -31,13 +31,24 @@ $\Delta r_t=r_{\mathrm{FIP},t}-r_{\mathrm{MomStrategy},t}$, estimate
 risk-free reference cancels in the subtraction. The intercept is an arithmetic
 daily intercept annualised by 252; it is not a compounded CAGR.
 
-Models are fixed, nested descriptions:
+Model specifications are fixed. Only the FF5-subset comparison is strictly nested
+within FF5:
 
 | Model | Explanatory return series |
 |---|---|
-| FF3 | Mkt-RF, SMB, HML |
+| Conventional FF3 (separate source) | Mkt-RF, SMB, HML from the original three-factor daily archive |
+| FF3 subset of FF5 | Mkt-RF, SMB, HML extracted from the five-factor archive |
 | FF5 | Mkt-RF, SMB, HML, RMW, CMA |
 | FF5 + Mom | Mkt-RF, SMB, HML, RMW, CMA, Mom |
+
+The two three-factor specifications are intentionally **not interchangeable**:
+French constructs the conventional FF3 SMB factor from size/book-to-market
+sorts, while FF5 SMB averages size spreads from book-to-market, profitability
+and investment sorts. Each regression uses the risk-free series from its
+respective archived source. The original FF3 ZIP must hash-match the one
+recorded by the completed industry experiment; silently substituting another
+vintage is rejected. An observed difference between coefficients across the
+two source constructions is a descriptive methodological sensitivity, not alpha.
 
 The FF5-plus-momentum model is a particularly important diagnostic for a
 strategy whose hypothesis explicitly invokes momentum. These factors do not
@@ -53,16 +64,16 @@ $\mathrm{se}(\hat\alpha)$ is multiplied by 252, while the $t$ statistic is
 unchanged. The implementation validates full column rank, numerical finiteness,
 strictly identical trading dates and at least 30 observations per regression.
 
-The tests compare all three models, including the paired-difference estimand,
+The tests compare all four models, including the paired-difference estimand,
 against independently fitted **statsmodels** OLS and HAC covariance. Source
 parsers reject French missing-value sentinels, duplicate dates, malformed
 daily rows, missing periods, incomplete ZIP structures and calendar mismatch.
 
 Only the **pre-existing 84 industry accounts** are evaluated: 14 strategy rules
-across two phases and three hypothetical fee rates. Each receives three
+across two phases and three hypothetical fee rates. Each receives four
 descriptive models. The **12 matched FIP contrasts** receive an additional
 FF5-plus-momentum model. No account, candidate or period is dropped or
-reweighted based on the new output. This produces 264 rows, where the
+reweighted based on the new output. This produces 348 rows, where the
 reported difference rows are distinctly labelled.
 
 ## Reproduce with independently obtained source archives
@@ -71,7 +82,7 @@ Obtain the original daily ZIP archives from the [Kenneth R. French Data
 Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html):
 
 - 12 Industry Portfolios [Daily], used for the existing study.
-- Fama/French 3 Factors [Daily], used in the existing study.
+- Fama/French 3 Factors [Daily], used in the existing study and required here.
 - Fama/French 5 Factors (2x3) [Daily], used here.
 - Momentum Factor (Mom) [Daily], used here.
 
@@ -89,19 +100,21 @@ already-completed original study with the *same frozen protocol*:
 
     python -m trade_hub.research.extended_factors \
       --study results/industry-original \
+      --three-archive /private/F-F_Research_Data_Factors_daily_CSV.zip \
       --five-archive /private/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip \
       --momentum-archive /private/F-F_Momentum_Factor_daily_CSV.zip \
       --output results/industry-attribution
 
 Each output directory must be new. The extension reads the completed
-experiment's original summary.csv, every daily.csv and both official factor
+experiment's original summary.csv, every daily.csv and all three original factor
 archives. It requires the full 14 x 3 x 2 account grid, checks all required
 sessions and writes:
 
 - **factor_attribution.csv** — estimated alphas, HAC uncertainty, betas and
   regression context, including all paired return-difference rows.
 - **manifest.json** — original study manifest digest, both factor ZIP SHA-256
-  digests, every original daily-file digest, package source identity and
+  digests, the original FF3 archive identity, every original daily-file digest,
+  package source identity and
   explicit complete/failed status.
 
 The extension **does not rerun strategy selection**, access an external broker,
